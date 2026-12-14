@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>StudyUp - Kelas 10</title>
+<style>
+:root{--bg:#0f172a;--card:#1e293b;--card2:#334155;--text:#e2e8f0;--muted:#94a3b8;--accent:#8b5cf6;--green:#22c55e;--red:#ef4444;--yellow:#eab308;--blue:#3b82f6;--pink:#ec4899;--orange:#f97316;--teal:#14b8a6}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,'Segoe UI',system-ui,sans-serif;background:linear-gradient(160deg,#0f172a 0%,#1e1b4b 100%);color:var(--text);min-height:100vh;padding-bottom:100px;overflow-x:hidden}
+.container{max-width:720px;margin:0 auto;padding:16px}
+.header{background:linear-gradient(135deg,#6366f1,#8b5cf6);padding:20px 16px;border-radius:0 0 24px 24px;margin:-16px -16px 16px -16px;position:relative;overflow:hidden}
+.header::before{content:'';position:absolute;top:-50%;right:-20%;width:200px;height:200px;background:rgba(255,255,255,.1);border-radius:50%}
+.header-top{display:flex;justify-content:space-between;align-items:center;position:relative}
+.header h1{font-size:22px;font-weight:800}
+.header-stats{display:flex;gap:12px;margin-top:16px;position:relative}
+.stat-pill{flex:1;background:rgba(255,255,255,.15);backdrop-filter:blur(10px);padding:10px 12px;border-radius:12px;text-align:center}
+.stat-pill .val{font-size:20px;font-weight:800}
+.stat-pill .lbl{font-size:11px;opacity:.85;margin-top:2px}
+.xp-bar{background:rgba(0,0,0,.3);height:6px;border-radius:3px;margin-top:14px;overflow:hidden;position:relative}
+.xp-fill{height:100%;background:linear-gradient(90deg,#fbbf24,#f59e0b);border-radius:3px;transition:width .5s}
+.xp-text{font-size:11px;opacity:.85;margin-top:6px;text-align:right;position:relative}
+.tabs{display:flex;gap:4px;background:var(--card);padding:6px;border-radius:14px;margin-bottom:16px}
+.tab{flex:1;padding:8px 2px;border:none;background:transparent;color:var(--muted);font-size:11px;font-weight:600;border-radius:10px;cursor:pointer;transition:all .2s;display:flex;flex-direction:column;align-items:center;gap:2px}
+.tab.active{background:linear-gradient(135deg,#6366f1,#8b5cf6);color:#fff}
+.tab .icon{font-size:15px}
+.card{background:var(--card);border-radius:16px;padding:16px;margin-bottom:12px;border:1px solid rgba(255,255,255,.05)}
+.card-title{font-size:13px;font-weight:700;color:var(--muted);margin-bottom:12px;text-transform:uppercase;letter-spacing:.5px}
+.countdown{background:linear-gradient(135deg,#8b5cf6,#ec4899);border-radius:16px;padding:16px;margin-bottom:12px;text-align:center;position:relative;overflow:hidden}
+.countdown .num{font-size:42px;font-weight:900;line-height:1}
+.countdown .lbl{font-size:12px;opacity:.9;margin-top:4px}
+.prog{height:6px;background:rgba(255,255,255,.08);border-radius:3px;margin-top:6px;overflow:hidden}
+.prog-fill{height:100%;border-radius:3px;transition:width .4s}
+.btn{padding:12px 20px;border:none;border-radius:12px;font-weight:700;font-size:14px;cursor:pointer;transition:transform .15s;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn:active{transform:scale(.96)}
+.btn-primary{background:linear-gradient(135deg,#6366f1,#8b5cf6);color:#fff}
+.btn-ghost{background:var(--card2);color:var(--text)}
+.btn-green{background:var(--green);color:#fff}
+.btn-red{background:var(--red);color:#fff}
+.btn-sm{padding:8px 14px;font-size:13px}
+.btn-block{width:100%}
+.schedule-item{display:flex;gap:12px;padding:12px;background:var(--card2);border-radius:12px;margin-bottom:8px;border-left:4px solid var(--accent);position:relative;transition:all .2s}
+.schedule-item.done{background:rgba(34,197,94,.15);border-left-color:var(--green)}
+.schedule-item.now{outline:2px solid var(--yellow);animation:pulse 2s infinite}
+.schedule-item.past:not(.done){opacity:.55}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(234,179,8,.5)}50%{box-shadow:0 0 0 8px rgba(234,179,8,0)}}
+.slot-time{font-size:13px;font-weight:800;color:var(--yellow);min-width:52px;flex-shrink:0}
+.slot-body{flex:1}
+.slot-title{font-weight:700;font-size:14px;display:flex;align-items:center;gap:6px}
+.slot-desc{font-size:11px;color:var(--muted);margin-top:2px}
+.slot-status{font-size:18px;flex-shrink:0}
+.punishment-banner{background:linear-gradient(135deg,#dc2626,#7f1d1d);border-radius:16px;padding:16px;margin-bottom:12px;border:2px solid #f87171;animation:shake 2s infinite}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.punishment-banner h3{font-size:16px;margin-bottom:6px}
+.punishment-banner p{font-size:13px;opacity:.9;margin-bottom:10px}
+.material-card{display:flex;align-items:center;gap:12px;padding:14px;background:var(--card);border-radius:14px;margin-bottom:10px;border-left:4px solid var(--accent);cursor:pointer;transition:transform .15s}
+.material-card:active{transform:scale(.98)}
+.material-card.done{border-left-color:var(--green);background:rgba(34,197,94,.08)}
+.mat-icon{font-size:28px;flex-shrink:0}
+.mat-info{flex:1}
+.mat-title{font-weight:700;font-size:14px}
+.mat-mapel{font-size:11px;color:var(--muted);margin-top:2px}
+.mat-badge{font-size:11px;padding:3px 8px;border-radius:6px;background:var(--card2);font-weight:700}
+.mat-badge.done{background:var(--green);color:#fff}
+.mat-content{line-height:1.7;font-size:14px}
+.mat-content h3{font-size:16px;color:var(--blue);margin:14px 0 8px}
+.mat-content h4{font-size:14px;color:var(--teal);margin:12px 0 6px}
+.mat-content p{margin-bottom:10px}
+.mat-content ul,.mat-content ol{margin:8px 0 12px 20px}
+.mat-content li{margin-bottom:6px}
+.mat-content code{background:var(--card2);padding:2px 6px;border-radius:4px;font-family:monospace;font-size:13px;color:var(--yellow)}
+.mat-content strong{color:var(--yellow)}
+.quiz-q{font-size:16px;font-weight:600;line-height:1.5;margin-bottom:16px}
+.quiz-opt{padding:12px 14px;background:var(--card2);border:2px solid transparent;border-radius:12px;margin-bottom:8px;cursor:pointer;font-size:13px;transition:all .15s;display:flex;gap:10px;align-items:flex-start}
+.quiz-opt:hover{border-color:var(--accent)}
+.quiz-opt .letter{background:rgba(255,255,255,.1);width:24px;height:24px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;flex-shrink:0}
+.quiz-opt.correct{background:rgba(34,197,94,.2);border-color:var(--green)}
+.quiz-opt.wrong{background:rgba(239,68,68,.2);border-color:var(--red)}
+.quiz-opt.disabled{pointer-events:none}
+.explain{background:rgba(59,130,246,.15);border-left:3px solid var(--blue);padding:12px;border-radius:8px;margin-top:12px;font-size:13px;line-height:1.5}
+.quiz-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.quiz-progress{font-size:12px;color:var(--muted)}
+.quiz-score{font-weight:800;color:var(--yellow);font-size:14px}
+.flashcard{perspective:1000px;height:220px;cursor:pointer;margin-bottom:14px}
+.flashcard-inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .6s}
+.flashcard.flipped .flashcard-inner{transform:rotateY(180deg)}
+.fc-face{position:absolute;inset:0;backface-visibility:hidden;border-radius:16px;padding:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:16px;line-height:1.5}
+.fc-front{background:linear-gradient(135deg,#6366f1,#8b5cf6)}
+.fc-back{background:linear-gradient(135deg,#14b8a6,#0ea5e9);transform:rotateY(180deg)}
+.fc-hint{font-size:11px;opacity:.75;position:absolute;bottom:14px}
+.timer-display{font-size:64px;font-weight:900;text-align:center;font-variant-numeric:tabular-nums;margin:16px 0;background:linear-gradient(135deg,#6366f1,#ec4899);-webkit-background-clip:text;background-clip:text;color:transparent}
+.timer-btns{display:flex;gap:10px}
+.timer-btns .btn{flex:1}
+.exam-timer{background:rgba(239,68,68,.15);border:2px solid var(--red);padding:10px;border-radius:10px;text-align:center;font-weight:800;font-size:18px;color:var(--red);margin-bottom:14px;font-variant-numeric:tabular-nums}
+.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.cal-day{aspect-ratio:1;border-radius:8px;background:var(--card2);display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--muted)}
+.cal-day.studied{background:linear-gradient(135deg,#22c55e,#16a34a);color:#fff;font-weight:700}
+.cal-day.missed{background:rgba(239,68,68,.4);color:#fff;font-weight:700}
+.cal-day.today{outline:2px solid var(--yellow)}
+.cal-head{font-size:10px;text-align:center;color:var(--muted);font-weight:700}
+.result-box{text-align:center;padding:20px}
+.result-emoji{font-size:64px;margin-bottom:12px}
+.result-score{font-size:36px;font-weight:900;margin:8px 0}
+.result-msg{color:var(--muted);margin-bottom:20px;font-size:13px;line-height:1.5}
+.subject-pick{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.subject-pick .subject-card{flex-direction:column;text-align:center;margin:0;border-left:none;border-top:4px solid;padding:16px 10px}
+.subject-card{display:flex;align-items:center;gap:12px;padding:14px;background:var(--card);border-radius:14px;margin-bottom:10px;border-left:4px solid var(--accent);cursor:pointer;transition:transform .15s}
+.subject-card:active{transform:scale(.98)}
+.subj-icon{font-size:30px}
+.subj-info{flex:1}
+.subj-name{font-weight:700;font-size:14px}
+.subj-prog{font-size:11px;color:var(--muted);margin-top:2px}
+.subj-acc{font-size:18px;font-weight:800}
+.empty{text-align:center;padding:40px 20px;color:var(--muted)}
+.hidden{display:none!important}
+.mode-btns{display:flex;gap:6px;margin-top:10px;width:100%}
+.mode-btns .btn{flex:1;font-size:12px;padding:8px}
+.info-box{background:rgba(59,130,246,.15);border-left:3px solid var(--blue);padding:12px;border-radius:8px;font-size:13px;line-height:1.5;margin:10px 0}
+.warning-box{background:rgba(239,68,68,.15);border-left:3px solid var(--red);padding:12px;border-radius:8px;font-size:13px;line-height:1.5;margin:10px 0}
+.success-box{background:rgba(34,197,94,.15);border-left:3px solid var(--green);padding:12px;border-radius:8px;font-size:13px;line-height:1.5;margin:10px 0}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <div class="header-top">
+      <h1>🎓 StudyUp</h1>
+      <div style="font-size:12px;opacity:.9" id="greeting"></div>
+    </div>
+    <div class="header-stats">
+      <div class="stat-pill"><div class="val" id="streakVal">0</div><div class="lbl">🔥 Streak</div></div>
+      <div class="stat-pill"><div class="val" id="levelVal">1</div><div class="lbl">⭐ Level</div></div>
+      <div class="stat-pill"><div class="val" id="xpVal">0</div><div class="lbl">✨ XP</div></div>
+    </div>
+    <div class="xp-bar"><div class="xp-fill" id="xpFill" style="width:0%"></div></div>
+    <div class="xp-text" id="xpText">0/100 XP</div>
+  </div>
+  <div class="tabs">
+    <button class="tab active" data-tab="home"><span class="icon">🏠</span>Home</button>
+    <button class="tab" data-tab="materi"><span class="icon">📖</span>Materi</button>
+    <button class="tab" data-tab="ujian"><span class="icon">📝</span>Ujian</button>
+    <button class="tab" data-tab="latihan"><span class="icon">🔄</span>Latihan</button>
+    <button class="tab" data-tab="progres"><span class="icon">📊</span>Progres</button>
+  </div>
+  <div id="viewHome"></div>
+  <div id="viewMateri" class="hidden"></div>
+  <div id="viewUjian" class="hidden"></div>
+  <div id="viewLatihan" class="hidden"></div>
+  <div id="viewProgres" class="hidden"></div>
+</div>
+<script>
+// ==================== SCHEDULE ====================
+const SCHEDULE=[
+{hour:11,time:'11:00',icon:'📖',title:'Materi Baru',desc:'Baca & pahami 1 materi kelas 10'},
+{hour:13,time:'13:00',icon:'🧠',title:'Latihan HOTS',desc:'Kerjakan 10 soal HOTS materi tadi'},
+{hour:15,time:'15:00',icon:'🔄',title:'Review Mapel Lain',desc:'Quiz/flashcard mapel lain'},
+{hour:17,time:'17:00',icon:'🃏',title:'Flashcard',desc:'Hafalan cepat + istirahat aktif'},
+{hour:20,time:'20:00',icon:'📝',title:'Simulasi Ujian',desc:'Ujian campuran (tiap 2 hari)'},
+{hour:22,time:'22:00',icon:'✅',title:'Review & Check-in',desc:'Cek progres hari ini'}
+];
+
+// ==================== MATERIALS (23 materi) ====================
+const MATERIALS=[
+// KIMIA (5)
+{id:'k1',mapel:'kimia',icon:'⚗️',title:'Penyetaraan Reaksi Kimia',content:`<h3>Apa itu Reaksi Kimia?</h3><p>Reaksi kimia adalah proses di mana zat (reaktan) berubah menjadi zat baru (produk). Jumlah atom setiap unsur di ruas kiri HARUS SAMA dengan ruas kanan — <strong>Hukum Kekekalan Massa (Lavoisier)</strong>.</p><h4>Aturan Penyetaraan</h4><ol><li>Hanya <strong>koefisien</strong> yang boleh diubah, TIDAK subskrip.</li><li>Setarakan logam dulu, lalu non-logam, lalu H, terakhir O.</li></ol><h4>Contoh: Pembakaran Metana</h4><p>Belum setara: <code>CH₄ + O₂ → CO₂ + H₂O</code></p><p>H: kiri 4, kanan 2 → kalikan H₂O dengan 2. O: kanan 4, kiri 2 → kalikan O₂ dengan 2.</p><p><strong>Hasil: CH₄ + 2O₂ → CO₂ + 2H₂O</strong></p><div class="info-box">💡 Kalau koefisien pecahan muncul, kalikan semua dengan penyebut terkecil.</div>`},
+{id:'k3',mapel:'kimia',icon:'⚖️',title:'Stoikiometri & Konsep Mol',content:`<h3>Apa itu Mol?</h3><p>Satuan jumlah zat. <strong>1 mol = 6,022×10²³ partikel</strong> (bilangan Avogadro).</p><h4>Hubungan Mol</h4><ul><li><strong>mol = massa / Mr</strong></li><li><strong>mol = jumlah partikel / N<sub>A</sub></strong></li><li><strong>mol = V / 22,4</strong> (gas STP)</li></ul><h4>Contoh</h4><p>Berapa mol dalam 36 g H₂O? (Mr=18) → mol = 36/18 = <strong>2 mol</strong></p><h4>Pereaksi Pembatas</h4><p>Reaktan yang habis lebih dulu = <strong>pereaksi pembatas</strong>. Hasil ditentukan olehnya.</p><h4>Rumus Empiris vs Molekul</h4><p><strong>Empiris</strong> = perbandingan terkecil (CH₂O). <strong>Molekul</strong> = jumlah atom sebenarnya (C₆H₁₂O₆).</p><div class="info-box">💡 Reaksi terjadi dalam perbandingan <strong>mol</strong> (koefisien), bukan massa.</div>`},
+{id:'k5',mapel:'kimia',icon:'🔗',title:'Ikatan Kimia',content:`<h3>Mengapa Atom Berikatan?</h3><p>Untuk mencapai konfigurasi elektron stabil (oktet/duplet) — <strong>aturan oktet</strong>.</p><h4>Ikatan Ionik</h4><p><strong>Serah terima elektron</strong> logam → nonlogam. Contoh: NaCl, MgCl₂. Sifat: keras, titik didih tinggi, konduktor saat larut/leleh.</p><h4>Ikatan Kovalen</h4><p><strong>Pemakaian bersama pasangan elektron</strong> antar nonlogam. Contoh: H₂, H₂O, CO₂, CH₄.</p><ul><li><strong>Kovalen polar</strong>: HCl, H₂O</li><li><strong>Kovalen nonpolar</strong>: H₂, Cl₂, CH₄</li></ul><h4>Ikatan Logam</h4><p>Elektron valensi "berenang bebas" (lautan elektron) → logam konduktor, malleable.</p><h4>Ikatan Antarmolekul</h4><ul><li><strong>Ikatan hidrogen</strong>: H dengan N/O/F</li><li><strong>Gaya van der Waals</strong>: paling lemah</li></ul><div class="info-box">💡 NaCl (ionik) larut air → konduktor. Glukosa (kovalen) larut air → tetap non-konduktor.</div>`},
+{id:'k6',mapel:'kimia',icon:'📊',title:'Hukum Dasar Kimia',content:`<h3>5 Hukum Dasar Kimia</h3><h4>1. Hukum Lavoisier (Kekekalan Massa)</h4><p><strong>Massa reaktan = massa produk.</strong> 12g C + 32g O₂ → 44g CO₂.</p><h4>2. Hukum Proust (Perbandingan Tetap)</h4><p>Perbandingan massa unsur dalam senyawa selalu <strong>tetap</strong>. H₂O = H:O = 1:8.</p><h4>3. Hukum Dalton (Perbandingan Berganda)</h4><p>Jika 2 unsur membentuk >1 senyawa, perbandingan massa unsur kedua = bilangan bulat sederhana. CO (12:16) dan CO₂ (12:32) → O = 1:2.</p><h4>4. Hukum Gay-Lussac (Perbandingan Volume)</h4><p>Pada T,P sama, <strong>perbandingan volume gas = perbandingan koefisien</strong>. 2L H₂ + 1L O₂ → 2L H₂O.</p><h4>5. Hukum Avogadro</h4><p>Gas volume sama (T,P sama) → jumlah molekul sama. Dasar STP (1 mol = 22,4 L).</p><div class="info-box">💡 Kelima hukum ini pondasi stoikiometri. Tanpa paham ini, hitungan reaksi selalu salah.</div>`},
+{id:'k7',mapel:'kimia',icon:'🌱',title:'Kimia Hijau (Green Chemistry)',content:`<h3>Apa itu Kimia Hijau?</h3><p>Pendekatan kimia untuk <strong>mengurangi/menghilangkan penggunaan & produksi zat berbahaya</strong> — ramah lingkungan & berkelanjutan. Dipopulerkan Anastas & Warner (1998).</p><h4>12 Prinsip Kimia Hijau (Ringkas)</h4><ol><li><strong>Mencegah limbah</strong> lebih baik dari mengolahnya</li><li><strong>Ekonomi atom</strong>: maksimalkan atom reaktan jadi produk</li><li><strong>Sintesis kurang berbahaya</strong></li><li><strong>Produk kimia aman</strong></li><li><strong>Pelarut & kondisi aman</strong></li><li><strong>Efisiensi energi</strong></li><li><strong>Bahan baku terbarukan</strong></li><li><strong>Kurangi derivatif</strong></li><li><strong>Katalis</strong> > stoikiometri</li><li><strong>Produk terdegradasi</strong></li><li><strong>Analisis real-time</strong></li><li><strong>Minimalkan kecelakaan</strong></li></ol><h4>Contoh Penerapan</h4><ul><li><strong>Biodiesel</strong> dari tumbuhan</li><li><strong>Plastik biodegradable</strong></li><li><strong>Katalis</strong> menggantikan reagen berlebih</li><li><strong>Pelarut air</strong> menggantikan pelarut organik</li><li><strong>Detergen biodegradable</strong></li></ul><div class="info-box">💡 Kimia hijau BUKAN "tanpa bahan kimia". Hanya dipilih & diproses agar minimal dampak.</div>`},
+
+// FISIKA (5)
+{id:'f1',mapel:'fisika',icon:'📏',title:'Besaran, Satuan, dan Pengukuran',content:`<h3>Besaran Pokok vs Turunan</h3><p><strong>Besaran pokok</strong> (7): panjang (m), massa (kg), waktu (s), suhu (K), kuat arus (A), intensitas cahaya (cd), jumlah zat (mol). <strong>Turunan</strong>: kecepatan (m/s), gaya (kg·m/s²).</p><h4>Skalar vs Vektor</h4><p><strong>Skalar</strong>: nilai saja (massa, waktu). <strong>Vektor</strong>: nilai + arah (kecepatan, gaya).</p><h4>Alat Ukur</h4><ul><li>Mistar: 1 mm</li><li>Jangka sorong: 0,1 mm</li><li>Mikrometer sekrup: 0,01 mm (paling teliti)</li></ul><h4>Angka Penting (AP)</h4><p>Angka bukan nol selalu AP. Nol di antara bukan nol = AP. Nol di depan = bukan AP.</p><p>Perkalian → AP paling sedikit. Penjumlahan → desimal paling sedikit.</p><div class="info-box">💡 2,5 × 3,42 = 8,55... → ditulis <strong>8,6</strong> (2 AP).</div>`},
+{id:'f2',mapel:'fisika',icon:'🏃',title:'Gerak Lurus (GLB & GLBB)',content:`<h3>Jarak vs Perpindahan</h3><p><strong>Jarak</strong> = panjang lintasan (skalar). <strong>Perpindahan</strong> = garis lurus awal→akhir (vektor). 3m timur + 4m utara: jarak 7m, perpindahan 5m.</p><h3>GLB</h3><p>Kecepatan konstan, a=0. <code>s = v × t</code></p><h3>GLBB</h3><p>Percepatan konstan:</p><ul><li><code>v = v₀ + a·t</code></li><li><code>s = v₀·t + ½·a·t²</code></li><li><code>v² = v₀² + 2·a·s</code></li></ul><h4>Jatuh Bebas</h4><p>v₀=0, a=g≈10 m/s². <code>v = g·t</code>, <code>h = ½·g·t²</code></p><div class="info-box">💡 Bola dilempar horizontal dan dijatuhkan bebas menyentuh tanah bersamaan (jika ketinggian sama).</div>`},
+{id:'f3',mapel:'fisika',icon:'➡️',title:'Vektor',content:`<h3>Skalar vs Vektor</h3><p><strong>Skalar</strong>: nilai saja. <strong>Vektor</strong>: nilai + arah.</p><h4>Penguraian Vektor</h4><p>Vektor V dengan sudut θ:</p><ul><li><strong>V<sub>x</sub> = V cos θ</strong></li><li><strong>V<sub>y</sub> = V sin θ</strong></li></ul><h4>Resultan</h4><p><strong>R = √(V<sub>x</sub>² + V<sub>y</sub>²)</strong>, arah: tan θ = V<sub>y</sub>/V<sub>x</sub></p><h4>Kasus Khusus</h4><p>Dua vektor sama F dengan sudut α: <strong>R = 2F cos(α/2)</strong></p><p>α=0° → R=2F. α=120° → R=F. α=180° → R=0.</p><div class="info-box">💡 3N + 4N bisa hasil 1N (berlawanan) sampai 7N (searah), tergantung sudut.</div>`},
+{id:'f4',mapel:'fisika',icon:'🏋️',title:'Hukum Newton tentang Gerak',content:`<h3>Hukum I Newton (Kelembaman)</h3><p>ΣF=0 → benda diam atau GLB. Disebut <strong>hukum kelembaman</strong>.</p><h4>Hukum II Newton</h4><p><strong>ΣF = m · a</strong></p><h4>Hukum III Newton</h4><p><strong>F aksi = −F reaksi</strong> (bekerja pada benda berbeda)</p><h4>Jenis Gaya</h4><ul><li><strong>Berat</strong>: w = m·g</li><li><strong>Normal</strong>: N (tegak lurus permukaan)</li><li><strong>Gesek</strong>: statis (f<sub>s</sub>≤μ<sub>s</sub>N), kinetis (f<sub>k</sub>=μ<sub>k</sub>N)</li><li><strong>Tegangan tali</strong>: T</li></ul><h4>Bidang Miring</h4><p>w<sub>∥</sub> = mg sin θ, w<sub>⊥</sub> = mg cos θ</p><h4>Lift</h4><p>Naik dipercepat: N = m(g+a). Turun dipercepat: N = m(g−a). Diam: N = mg.</p><div class="info-box">💡 Aksi-reaksi bekerja pada <strong>benda berbeda</strong>.</div>`},
+{id:'f5',mapel:'fisika',icon:'⚡',title:'Usaha, Energi, dan Daya',content:`<h3>Usaha</h3><p><strong>W = F · s · cos θ</strong>. Positif jika searah, negatif jika berlawanan (gesekan), nol jika tegak lurus.</p><h4>Energi Kinetik</h4><p><strong>E<sub>k</sub> = ½ m v²</strong></p><h4>Energi Potensial</h4><p><strong>E<sub>p</sub> = m g h</strong></p><h4>Kekekalan Energi Mekanik</h4><p><strong>E<sub>m</sub> = E<sub>p</sub> + E<sub>k</sub> = konstan</strong></p><h4>Daya</h4><p><strong>P = W / t</strong> (watt = J/s)</p><h4>Efisiensi</h4><p><strong>η = (output / input) × 100%</strong></p><div class="info-box">💡 Kelapa 2kg di 5m (g=10): E<sub>p</sub>=100J. Jatuh sampai tanah, E<sub>k</sub>=100J (tanpa gesekan).</div>`},
+
+// BIOLOGI (6)
+{id:'b1',mapel:'biologi',icon:'🌿',title:'Klasifikasi Makhluk Hidup',content:`<h3>Mengapa Klasifikasi?</h3><p>Untuk mengelompokkan jutaan makhluk hidup agar mudah dipelajari. Ilmu: <strong>taksonomi</strong>.</p><h3>5 Kingdom (Whittaker)</h3><ol><li><strong>Monera</strong>: prokariotik (bakteri)</li><li><strong>Protista</strong>: eukariotik sederhana (alga, protozoa)</li><li><strong>Fungi</strong>: jamur (heterotrof, kitin)</li><li><strong>Plantae</strong>: tumbuhan (autotrof, selulosa)</li><li><strong>Animalia</strong>: hewan (heterotrof)</li></ol><h3>Urutan Takson</h3><p>Kingdom → Filum/Divisi → Kelas → Ordo → Famili → Genus → Spesies</p><h3>Binomial Nomenclature</h3><p>Nama ilmiah = <strong>Genus + spesies</strong>, miring/digarisbawahi. Genus kapital. <em>Panthera leo</em>, <em>Homo sapiens</em>.</p><h3>Konsep Spesies</h3><p>Kelompok yang dapat kawin & menghasilkan keturunan <strong>fertil</strong>.</p><div class="info-box">💡 Klasifikasi modern terus berubah seiring data DNA.</div>`},
+{id:'b4',mapel:'biologi',icon:'🦠',title:'Bakteri dan Archaea',content:`<h3>Prokariotik</h3><p>Tidak punya membran inti. DNA sirkular di nukleoid.</p><h4>Struktur Bakteri</h4><ul><li><strong>Dinding sel</strong>: peptidoglikan</li><li><strong>Membran plasma</strong></li><li><strong>Sitoplasma</strong>: ribosom 70S</li><li><strong>DNA sirkular</strong> + plasmid</li><li><strong>Flagel</strong>: bergerak</li><li><strong>Pili</strong>: menempel & konjugasi</li><li><strong>Kapsul</strong>: pelindung</li></ul><h4>Bentuk Bakteri</h4><ul><li><strong>Kokus</strong> (bulat): Streptococcus</li><li><strong>Basil</strong> (batang): E. coli</li><li><strong>Spirilum</strong> (spiral): Treponema</li><li><strong>Vibrio</strong> (koma): Vibrio cholerae</li></ul><h4>Reproduksi</h4><p><strong>Aseksual</strong>: pembelahan biner. <strong>Seksual</strong>: konjugasi (via pili), transformasi (ambil DNA lingkungan), transduksi (via fage).</p><h4>Archaea</h4><p>Mirip bakteri tapi dinding bukan peptidoglikan, lipid bercabang, ekstremofil.</p><div class="info-box">💡 Antibiotik menyerang peptidoglikan. Archaea tidak punya → tidak terpengaruh.</div>`},
+{id:'b5',mapel:'biologi',icon:'🍄',title:'Fungi (Jamur)',content:`<h3>Ciri Umum</h3><p>Eukariotik, heterotrof, dinding sel <strong>kitin</strong>, tidak punya klorofil.</p><h4>Struktur</h4><ul><li><strong>Hifa</strong>: benang halus penyusun</li><li><strong>Miselium</strong>: kumpulan hifa</li><li><strong>Spora</strong>: reproduksi</li></ul><h4>Reproduksi</h4><ul><li><strong>Aseksual</strong>: spora, fragmentasi, budding</li><li><strong>Seksual</strong>: konjugasi hifa + dan −</li></ul><h4>Klasifikasi</h4><ul><li><strong>Zygomycota</strong>: Rhizopus (tempe)</li><li><strong>Ascomycota</strong>: Saccharomyces (ragi), Penicillium</li><li><strong>Basidiomycota</strong>: jamur tiram, jamur kuping</li><li><strong>Deuteromycota</strong>: Microsporum</li></ul><h4>Peranan</h4><p><strong>Menguntungkan</strong>: ragi roti, penisilin, tempe, dekomposer. <strong>Merugikan</strong>: patogen, aflatoksin.</p><div class="info-box">💡 Jamur BUKAN tumbuhan (tidak fotosintesis), BUKAN bakteri (eukariotik). Kingdom sendiri: Fungi.</div>`},
+{id:'b6',mapel:'biologi',icon:'🔬',title:'Protista',content:`<h3>Ciri Umum</h3><p><strong>Eukariotik sederhana</strong>, uniseluler/multiseluler sederhana, hidup di air/lembap. Bukan tumbuhan, hewan, atau jamur.</p><h4>1. Protista Mirip Tumbuhan (Alga)</h4><ul><li><strong>Chlorophyta</strong> (hijau): Chlorella, Ulva</li><li><strong>Phaeophyta</strong> (coklat): Laminaria, Sargassum</li><li><strong>Rhodophyta</strong> (merah): Gelidium (agar-agar)</li></ul><h4>2. Protista Mirip Hewan (Protozoa)</h4><ul><li><strong>Rhizopoda</strong>: pseudopodia (kaki semu). Amoeba</li><li><strong>Flagellata</strong>: flagel. Euglena, Trypanosoma</li><li><strong>Ciliata</strong>: silia. Paramecium</li><li><strong>Sporozoa</strong>: parasit. Plasmodium (malaria)</li></ul><h4>3. Protista Mirip Jamur</h4><p>Oomycota, Myxomycota (jamur lendir).</p><h4>Peranan</h4><p><strong>Menguntungkan</strong>: fitoplankton (produsen + O₂), agar-agar, nori. <strong>Merugikan</strong>: Plasmodium → malaria, Entamoeba → disentri, red tide.</p><div class="info-box">💡 Protista = "kerajaan peralihan" — mirip tiga kingdom lain tapi tidak masuk satu pun.</div>`},
+{id:'b7',mapel:'biologi',icon:'🌍',title:'Ekosistem',content:`<h3>Komponen Ekosistem</h3><ul><li><strong>Biotik</strong>: produsen, konsumen, dekomposer</li><li><strong>Abiotik</strong>: air, cahaya, suhu, udara, tanah</li></ul><h4>Tingkatan Organisasi</h4><p>Individu → Populasi → Komunitas → Ekosistem → Biosfer</p><h4>Rantai & Jaring Makanan</h4><p><strong>Rantai</strong>: jalur linear (padi→tikus→ular→elang). <strong>Jaring</strong>: kumpulan rantai yang saling terhubung.</p><h4>Piramida Ekologi</h4><ul><li><strong>Jumlah</strong>: jumlah individu/trofi</li><li><strong>Biomassa</strong>: massa/trofi</li><li><strong>Energi</strong>: selalu normal (10% rule)</li></ul><h4>Daur Biogeokimia</h4><p>Karbon: fotosintesis ↔ respirasi ↔ pembakaran. Nitrogen: fiksasi, nitrifikasi, denitrifikasi. Air.</p><h4>Interaksi</h4><p>Simbiosis (mutualisme, komensalisme, parasitisme), predasi, kompetisi.</p><h4>Suksesi</h4><p><strong>Primer</strong>: lahan kosong tanpa tanah. <strong>Sekunder</strong>: tanah sudah ada.</p><div class="info-box">💡 Hanya 10% energi berpindah ke trofi berikutnya → rantai maksimal 4-5 trofi.</div>`},
+{id:'b8',mapel:'biologi',icon:'🧪',title:'Inovasi Teknologi Biologi',content:`<h3>Bioteknologi: Definisi</h3><p>Pemanfaatan organisme (atau bagiannya) untuk menghasilkan produk/jasa bermanfaat.</p><h4>Bioteknologi Konvensional</h4><p>Tanpa rekayasa genetika. Contoh:</p><ul><li>Fermentasi: tempe (Rhizopus), yoghurt (Lactobacillus), tape, oncom</li><li>Kecap (Aspergillus), nata de coco</li></ul><h4>Bioteknologi Modern</h4><p>Dengan rekayasa genetika. Contoh:</p><ul><li><strong>Kultur jaringan</strong>: sel tumbuhan → tanaman utuh</li><li><strong>Insulin rekombinan</strong>: gen manusia di E. coli</li><li><strong>Tanaman transgenik</strong>: Bt-cotton, Golden Rice</li><li><strong>Vaksin</strong>: subunit, mRNA (COVID-19)</li><li><strong>Antibodi monoklonal</strong></li><li><strong>Bioremediasi</strong>: mikroba pengurai limbah</li><li><strong>CRISPR-Cas9</strong>: editing gen presisi</li></ul><h4>Dampak & Etika</h4><p>Positif: pangan, obat, lingkungan. Diperdebatkan: GMO, kloning, privasi genetik.</p><div class="info-box">💡 Konvensional = "ribuan tahun lalu" (fermentasi). Modern = pakai rekayasa genetik.</div>`},
+
+// BAHASA INGGRIS (7)
+{id:'i1',mapel:'inggris',icon:'📝',title:'Tenses (Present, Past, Future)',content:`<h3>Simple Present</h3><p><strong>S + V1 (s/es untuk he/she/it)</strong>. <em>She goes to school every day.</em></p><h3>Present Continuous</h3><p><strong>S + am/is/are + V-ing</strong>. <em>I am studying now.</em></p><h3>Present Perfect</h3><p><strong>S + have/has + V3</strong>. <em>I have studied for 2 years.</em></p><h3>Simple Past</h3><p><strong>S + V2</strong>. <em>I studied yesterday.</em></p><h3>Past Continuous</h3><p><strong>S + was/were + V-ing</strong>. <em>When I arrived, he was watching TV.</em></p><h3>Past Perfect</h3><p><strong>S + had + V3</strong>. <em>She had left before I arrived.</em></p><h3>Future</h3><p><strong>S + will + V1</strong> (spontan) atau <strong>be going to + V1</strong> (rencana).</p><h3>Future Perfect</h3><p><strong>S + will have + V3</strong>. <em>By next year, I will have worked here for 5 years.</em></p><div class="info-box">💡 "She has gone to Bali yesterday" ❌ — present perfect tidak cocok dengan "yesterday".</div>`},
+{id:'i2',mapel:'inggris',icon:'📖',title:'Narrative Text',content:`<h3>What is Narrative Text?</h3><p>Teks untuk <strong>menghibur</strong> pembaca melalui cerita (fiksi).</p><h3>Struktur</h3><ol><li><strong>Orientation</strong>: pengenalan tokoh, latar. "Once upon a time..."</li><li><strong>Complication</strong>: konflik</li><li><strong>Resolution</strong>: penyelesaian</li><li><strong>Coda</strong> (opsional): moral value</li></ol><h3>Ciri Kebahasaan</h3><ul><li>Simple past tense</li><li>Action verbs (ran, jumped)</li><li>Time connectives (then, after that)</li><li>Direct/indirect speech</li><li>Adverbs of time (once, long ago)</li></ul><h3>Narrative vs Recount</h3><p><strong>Narrative</strong>: fiksi, tujuan entertain. <strong>Recount</strong>: faktual, tujuan melaporkan.</p><div class="info-box">💡 Tanpa complication, teks bukan narrative — mungkin descriptive atau recount.</div>`},
+{id:'i3',mapel:'inggris',icon:'🖼️',title:'Descriptive Text',content:`<h3>What is Descriptive Text?</h3><p>Menggambarkan objek spesifik agar pembaca bisa membayangkan.</p><h4>Struktur</h4><ol><li><strong>Identification</strong>: pengenalan objek (what, who, where)</li><li><strong>Description</strong>: ciri-ciri detail</li></ol><h4>Ciri Kebahasaan</h4><ul><li>Simple present tense</li><li>Adjectives (beautiful, tall)</li><li>Adverbs of frequency</li><li>Specific nouns (my cat, Borobudur)</li></ul><h4>Contoh</h4><p><em>"My cat, Luna, is a three-year-old Persian. She has soft white fur and bright blue eyes."</em></p><h4>Descriptive vs Report</h4><ul><li><strong>Descriptive</strong>: objek spesifik (my cat)</li><li><strong>Report</strong>: objek umum (cats in general)</li></ul><div class="info-box">💡 "my", "the", "this" = spesifik → Descriptive. "cats" = umum → Report.</div>`},
+{id:'i4',mapel:'inggris',icon:'📅',title:'Recount Text',content:`<h3>What is Recount Text?</h3><p>Menceritakan kembali peristiwa lampau secara berurutan.</p><h4>Struktur</h4><ol><li><strong>Orientation</strong>: siapa, kapan, di mana</li><li><strong>Events</strong>: rangkaian kejadian</li><li><strong>Reorientation</strong> (opsional): penutup</li></ol><h4>Ciri Kebahasaan</h4><ul><li>Simple past tense</li><li>Action verbs (climbed, took)</li><li>Time connectives (first, then, finally)</li><li>Adverbs (yesterday, last week)</li><li>Specific participants (I, my family)</li></ul><h4>Jenis Recount</h4><ul><li><strong>Personal</strong>: pengalaman pribadi</li><li><strong>Factual</strong>: laporan kejadian nyata</li><li><strong>Imaginative</strong>: cerita buatan</li></ul><h4>Recount vs Narrative</h4><ul><li><strong>Recount</strong>: faktual, kronologis, tanpa konflik</li><li><strong>Narrative</strong>: fiktif, ada konflik</li></ul><div class="info-box">💡 "My last holiday" = Recount. "Snow White" = Narrative.</div>`},
+{id:'i5',mapel:'inggris',icon:'📢',title:'Announcement',content:`<h3>What is Announcement?</h3><p>Menginformasikan suatu hal/kejadian kepada publik.</p><h4>Struktur</h4><ol><li><strong>Title</strong>: judul singkat menarik</li><li><strong>Body</strong>: isi (5W1H)</li><li><strong>Contact</strong>: yang bisa dihubungi</li></ol><h4>Ciri Kebahasaan</h4><ul><li>Simple present/future</li><li>Imperative (Join us! Bring your!)</li><li>Clear & concise</li><li>Sering passive voice</li></ul><h4>Contoh</h4><p><em>"SCHOOL TRIP TO BOROBUDUR<br>All grade 10 students are invited to join... Bus departs at 6 AM... Contact: Mr. Andi (0812-xxxx)"</em></p><h4>Announcement vs Notice</h4><ul><li><strong>Announcement</strong>: info lengkap</li><li><strong>Notice</strong>: singkat, aturan/peringatan ("No Smoking")</li></ul><div class="info-box">💡 Harus jawab 5W1H: What, When, Where, Who, Why, How.</div>`},
+{id:'i6',mapel:'inggris',icon:'🔄',title:'Passive Voice',content:`<h3>Apa itu Passive Voice?</h3><p>Kalimat yang <strong>subjeknya dikenai aksi</strong>. Fokus pada tindakan/hasil.</p><h4>Rumus Umum</h4><p><strong>Subject + be + V3</strong></p><h4>Tenses dalam Passive</h4><ul><li><strong>Simple present</strong>: is/am/are + V3 → "The book is written"</li><li><strong>Simple past</strong>: was/were + V3 → "The letter was sent"</li><li><strong>Present perfect</strong>: has/have been + V3 → "The task has been done"</li><li><strong>Past perfect</strong>: had been + V3</li><li><strong>Simple future</strong>: will be + V3 → "The winner will be announced"</li><li><strong>Modal</strong>: can/must/should be + V3 → "Homework must be submitted"</li></ul><h4>Cara Ubah Active → Passive</h4><ol><li>Objek active jadi subjek passive</li><li>Verb jadi be + V3</li><li>Subjek active jadi "by + pelaku" (opsional)</li></ol><p><em>The chef cooks the meal</em> → <em>The meal is cooked by the chef</em></p><h4>Kapan Pakai?</h4><ul><li>Pelaku tidak diketahui ("My bike was stolen")</li><li>Fokus tindakan ("The bridge was built in 2020")</li><li>Teks formal/ilmiah ("The data were analyzed")</li></ul><div class="info-box">💡 Hanya kata kerja transitif bisa dipasifkan. "She sleeps" ❌ → "She is slept".</div>`},
+{id:'i7',mapel:'inggris',icon:'💭',title:'Expressing Intention & Opinion',content:`<h3>A. Expressing Intention</h3><p>Menyatakan niat/rencana.</p><h4>Ungkapan</h4><ul><li><strong>will + V1</strong>: spontan → "I will help you."</li><li><strong>be going to + V1</strong>: rencana → "I am going to study medicine."</li><li><strong>plan to + V1</strong>: "I plan to visit Bali."</li><li><strong>intend to + V1</strong>: "I intend to apply."</li><li><strong>hope to + V1</strong>: "I hope to pass."</li><li><strong>want to + V1</strong>: "I want to become a doctor."</li><li><strong>would like to + V1</strong>: lebih sopan → "I would like to join."</li></ul><h4>Beda "will" vs "be going to"</h4><ul><li><strong>Will</strong>: spontan → "The phone is ringing. I will answer."</li><li><strong>Be going to</strong>: rencana → "I am going to study tonight."</li></ul><h3>B. Expressing Opinion</h3><h4>Memberi Pendapat</h4><ul><li><strong>I think...</strong> / <strong>In my opinion...</strong></li><li><strong>I believe...</strong> / <strong>From my point of view...</strong></li></ul><h4>Setuju</h4><p><em>I agree. / Exactly. / That's true. / You're right.</em></p><h4>Tidak Setuju</h4><p><em>I don't think so. / I disagree. / I'm not sure about that.</em></p><h4>Menanyakan Pendapat</h4><p><em>What do you think about...? / What's your opinion on...?</em></p><div class="info-box">💡 Jangan campur "In my opinion, I think..." (redundant).</div>`}
+];
+
+// ==================== HOTS (230 soal, 10 per materi) ====================
+const HOTS={
+k1:[
+{q:'Perhatikan: aFe + bO₂ → cFe₂O₃. Jika a=4, berapakah c?',options:['1','2','3','4'],answer:1,explain:'4Fe + 3O₂ → 2Fe₂O₃. Fe: 4=2c → c=2.'},
+{q:'Siswa menulis H₂ + O₂ → H₂O. Apa kesalahannya?',options:['Tidak ada','Harus 2H₂ + O₂ → 2H₂O','Harus H₂ + O₂ → H₂O₂','Harus H + O → HO'],answer:1,explain:'Atom O kiri=2, kanan=1. Setarakan: 2H₂ + O₂ → 2H₂O.'},
+{q:'CH₄ + 2O₂ → CO₂ + 2H₂O. Tersedia 4 mol CH₄ & 6 mol O₂. Pereaksi pembatas?',options:['CH₄','O₂','Keduanya','Tidak ada'],answer:1,explain:'4 mol CH₄ butuh 8 mol O₂, hanya ada 6 → O₂ habis dulu.'},
+{q:'Mengapa penyetaraan reaksi penting dalam industri?',options:['Biar rapi','Hitung bahan & produk tepat','Agar cepat','Tidak penting'],answer:1,explain:'Koefisien = perbandingan mol. Salah setara = salah hitung bahan.'},
+{q:'Setarakan C₃H₈ + O₂ → CO₂ + H₂O. Total koefisien?',options:['10','11','12','13'],answer:3,explain:'C₃H₈ + 5O₂ → 3CO₂ + 4H₂O. Total: 1+5+3+4=13.'},
+{q:'10 g CaCO₃ dipanaskan: CaCO₃ → CaO + CO₂. Massa berkurang. Hukum apa yang berlaku?',options:['Newton','Lavoisier','Ohm','Archimedes'],answer:1,explain:'Massa total tetap. CO₂ (gas) menguap. Hukum Kekekalan Massa.'},
+{q:'N₂ + H₂ → NH₃. Setelah setara, koefisien NH₃?',options:['1','2','3','4'],answer:1,explain:'N₂ + 3H₂ → 2NH₃. Koefisien NH₃ = 2.'},
+{q:'2Al + 6HCl → 2AlCl₃ + 3H₂. Jika 4 mol Al bereaksi sempurna, mol H₂?',options:['3','4','6','8'],answer:2,explain:'Al:H₂ = 2:3. 4 mol Al → 6 mol H₂.'},
+{q:'Beda menyetarakan atom & muatan (redoks)?',options:['Sama','Redoks perlu setara atom & muatan','Hanya atom','Hanya muatan'],answer:1,explain:'Reaksi redoks wajib setara jumlah atom DAN muatan.'},
+{q:'A: "Ubah koefisien." B: "Ubah subskrip." Mana benar?',options:['A','B','Keduanya','Tidak ada'],answer:0,explain:'Hanya koefisien boleh diubah. Mengubah subskrip = mengubah senyawa.'}
+],
+k3:[
+{q:'4 g NaOH (Mr=40) & 4 g H₂SO₄ (Mr=98). Reaksi: 2NaOH + H₂SO₄ → Na₂SO₄ + 2H₂O. Pereaksi pembatas?',options:['NaOH','H₂SO₄','Keduanya','Tidak bisa ditentukan'],answer:1,explain:'NaOH: 0,1 mol butuh H₂SO₄ 0,05 mol. H₂SO₄: 4/98 = 0,041 mol < 0,05 → H₂SO₄ habis dulu.'},
+{q:'Berapa mol atom O dalam 2 mol H₂SO₄?',options:['2','4','8','16'],answer:2,explain:'H₂SO₄ punya 4 atom O. 2 mol × 4 = 8 mol.'},
+{q:'Pada STP, 11,2 L CO₂ (Mr=44) massanya...',options:['11 g','22 g','44 g','22,4 g'],answer:1,explain:'mol = 11,2/22,4 = 0,5. massa = 0,5×44 = 22 g.'},
+{q:'Rumus empiris CH₂O dengan Mr=180. Rumus molekulnya?',options:['CH₂O','C₂H₄O₂','C₆H₁₂O₆','C₃H₆O₃'],answer:2,explain:'Mr CH₂O = 30. 180/30 = 6. (CH₂O)₆ = C₆H₁₂O₆.'},
+{q:'1 mol O₂ & 1 mol N₂ pada STP. Pernyataan benar?',options:['Massa sama','Volume sama','Jumlah atom sama','Partikel O₂ lebih banyak'],answer:1,explain:'Pada STP, 1 mol gas = 22,4 L. Volume sama, massa beda.'},
+{q:'18 g air (Mr=18). Jumlah molekul H₂O?',options:['6,022×10²³','1,204×10²⁴','3,011×10²³','1,806×10²⁴'],answer:0,explain:'mol = 1. Jumlah = 1 × N_A = 6,022×10²³.'},
+{q:'N₂ + 3H₂ → 2NH₃. 5 mol N₂ + 12 mol H₂. Mol NH₃ maksimal?',options:['8','10','12','24'],answer:0,explain:'H₂ pembatas (12 mol butuh N₂ 4 mol, ada 5 → cukup). NH₃ = (2/3)×12 = 8 mol.'},
+{q:'1 mol glukosa (C₆H₁₂O₆) dibakar sempurna. Mol CO₂?',options:['1','3','6','12'],answer:2,explain:'C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O. Koefisien CO₂ = 6.'},
+{q:'Massa 1 atom karbon (Ar=12) kira-kira...',options:['12 g','12/6,022×10²³ g','12×6,022×10²³ g','6,022×10²³/12 g'],answer:1,explain:'1 mol C = 12 g = N_A atom. 1 atom = 12/N_A gram = 2×10⁻²³ g.'},
+{q:'Mengapa reaksi mengikuti perbandingan koefisien (bukan massa)?',options:['Massa tidak kekal','Atom bereaksi per partikel dengan rasio tertentu','Karena suhu','Karena tekanan'],answer:1,explain:'Atom berikatan per partikel. Koefisien = rasio partikel/mol.'}
+],
+k5:[
+{q:'NaCl larut air = konduktor. Glukosa tidak. Mengapa?',options:['Glukosa tidak larut','Glukosa kovalen, tidak terionisasi','Glukosa lebih kecil','Glukosa beracun'],answer:1,explain:'NaCl ionik → ion bebas → konduktor. Glukosa kovalen polar → larut tapi tidak terionisasi.'},
+{q:'Prediksi jenis ikatan KCl...',options:['Kovalen polar','Kovalen nonpolar','Ionik','Logam'],answer:2,explain:'K = logam (IA), Cl = nonlogam (VIIA). Logam + nonlogam = ionik.'},
+{q:'Titik didih H₂O (100°C) > H₂S (−60°C). Mengapa?',options:['H₂O lebih besar','H₂O punya ikatan hidrogen','H₂S tidak punya H','H₂O polar, H₂S tidak'],answer:1,explain:'O sangat elektronegatif → ikatan hidrogen kuat. S kurang → hanya van der Waals.'},
+{q:'Urutkan kekuatan: kovalen, ionik, van der Waals.',options:['vdW < ionik < kovalen','kovalen < ionik < vdW','ionik < kovalen < vdW','vdW < kovalen < ionik'],answer:0,explain:'Kovalen paling kuat, ionik sedang, vdW paling lemah.'},
+{q:'Mengapa logam malleable tapi garam ionik mudah pecah?',options:['Logam keras','Logam punya lautan elektron yang bisa bergeser','Ionik tidak punya ikatan','Logam ringan'],answer:1,explain:'Elektron bebas logam memungkinkan lapisan bergeser. Ionik: geseran → ion sejenis tolak → pecah.'},
+{q:'C (Z=6) + H (Z=1). Ikatan CH₄ adalah...',options:['Ionik','Kovalen nonpolar','Kovalen polar','Hidrogen'],answer:1,explain:'C & H sama-sama nonlogam. Molekul CH₄ simetris → nonpolar.'},
+{q:'Mengapa NaCl titik leleh sangat tinggi (801°C)?',options:['Molekul berat','Gaya tarik elektrostatik antar ion kuat','Ikatan kovalen','Ikatan hidrogen'],answer:1,explain:'Butuh energi besar untuk memutus tarik ion Na⁺ dan Cl⁻ dalam kisi.'},
+{q:'Mana lebih polar: HF atau HCl?',options:['HF','HCl','Sama','Tidak bisa'],answer:0,explain:'F lebih elektronegatif dari Cl → H-F lebih polar.'},
+{q:'Mg (Z=12) + O (Z=8). Ikatan yang terjadi?',options:['Kovalen polar','Ionik (Mg²⁺, O²⁻)','Kovalen nonpolar','Logam'],answer:1,explain:'Mg logam lepas 2e⁻ → Mg²⁺. O nonlogam terima 2e⁻ → O²⁻. Terbentuk MgO (ionik).'},
+{q:'Mengapa air bisa ikatan hidrogen tapi H₂S tidak?',options:['Air lebih kecil','O lebih elektronegatif dari S','H₂S tidak punya H','Air lebih berat'],answer:1,explain:'Ikatan hidrogen hanya jika H terikat pada N, O, atau F (sangat elektronegatif).'}
+],
+k6:[
+{q:'Massa sebelum & sesudah reaksi selalu sama. Hukum ini disebut...',options:['Proust','Lavoisier','Dalton','Avogadro'],answer:1,explain:'Hukum Lavoisier = Hukum Kekekalan Massa.'},
+{q:'44 g C₃H₈ dibakar sempurna (C₃H₈ + 5O₂ → 3CO₂ + 4H₂O, Mr C₃H₈=44). Massa CO₂?',options:['44 g','88 g','132 g','176 g'],answer:2,explain:'mol C₃H₈ = 1. Rasio 1:3 → 3 mol CO₂. massa = 3×44 = 132 g.'},
+{q:'H:O dalam H₂O = 1:8. 4 g H direaksikan dengan 32 g O₂. Apakah semua habis?',options:['Ya, keduanya habis','H sisa','O sisa','Tidak bisa ditentukan'],answer:0,explain:'4 g H butuh O = 4×8 = 32 g. Pas! Keduanya habis (Proust).'},
+{q:'N₂O (N:O=28:16) & NO₂ (14:32). Perbandingan O untuk massa N sama?',options:['1:1','1:2','2:1','1:4'],answer:3,explain:'Untuk 14 g N: N₂O punya 8 g O, NO₂ punya 32 g O → 8:32 = 1:4.'},
+{q:'2 L H₂ + 1 L O₂ → 2 L H₂O (T,P sama). Hukum yang berlaku?',options:['Lavoisier','Proust','Gay-Lussac','Avogadro'],answer:2,explain:'Gay-Lussac: perbandingan volume gas = perbandingan koefisien.'},
+{q:'STP: 1 mol gas apa pun = 22,4 L. Konsekuensi dari...',options:['Lavoisier','Proust','Dalton','Avogadro'],answer:3,explain:'Avogadro: volume sama (T,P sama) → jumlah molekul sama.'},
+{q:'5 L CH₄ dibakar sempurna (T,P sama). Volume CO₂?',options:['2,5 L','5 L','10 L','15 L'],answer:1,explain:'Gay-Lussac: koefisien CH₄:CO₂ = 1:1 → 5 L CO₂.'},
+{q:'Manakah yang BUKAN hukum dasar kimia?',options:['Lavoisier','Proust','Gay-Lussac','Ohm'],answer:3,explain:'Hukum Ohm = fisika (V=IR).'}, 
+{q:'Mengapa hukum dasar kimia penting dalam industri?',options:['Untuk ujian','Hitung bahan & produk akurat → efisien & keselamatan','Biar ilmiah','Tidak penting'],answer:1,explain:'Stoikiometri industri bergantung pada hukum-hukum ini.'},
+{q:'4 g H₂ + 32 g O₂ → H₂O (Ar H=1, O=16). Massa H₂O?',options:['32 g','34 g','36 g','40 g'],answer:2,explain:'Lavoisier: massa reaktan = massa produk. 4+32 = 36 g.'}
+],
+k7:[
+{q:'Kimia Hijau didefinisikan sebagai...',options:['Kimia tumbuhan','Pendekatan kimia ramah lingkungan & berkelanjutan','Kimia organik','= biologi'],answer:1,explain:'Desain proses/produk kimia yang ramah lingkungan.'},
+{q:'Prinsip pertama Kimia Hijau...',options:['Mencegah limbah > mengolahnya','Pakai katalis','Pakai pelarut organik','Panaskan reaksi'],answer:0,explain:'Prinsip 1: "It is better to prevent waste than to treat it."'},
+{q:'Contoh penerapan kimia hijau di industri...',options:['Pelarut beracun','Biodiesel & plastik biodegradable','Reagen berlebih','Bakar limbah'],answer:1,explain:'Biodiesel & bioplastik = produk ramah lingkungan.'},
+{q:'Mengapa katalis penting dalam kimia hijau?',options:['Lebih mahal','Menurunkan energi aktivasi → efisien tanpa reagen berlebih','Menambah produk','Mencegah reaksi'],answer:1,explain:'Katalis = prinsip 9. Efisien, hemat, tidak dikonsumsi.'},
+{q:'Contoh produk kimia hijau...',options:['Freon','DDT','Detergen biodegradable','Asbes'],answer:2,explain:'Detergen biodegradable terdekomposisi alami.'},
+{q:'Beda kimia hijau dan kimia lingkungan?',options:['Sama','Hijau: desain preventif; Lingkungan: analisis dampak','Hijau lebih baru','Lingkungan lebih formal'],answer:1,explain:'Hijau = preventif (desain). Lingkungan = analisis dampak.'},
+{q:'"Atom economy" artinya...',options:['Hemat atom','Maksimalkan atom reaktan jadi produk (minim limbah)','Tambah atom','Kurangi atom'],answer:1,explain:'Prinsip 2: maksimalkan atom reaktan masuk ke produk.'},
+{q:'Penerapan kimia hijau sehari-hari...',options:['Bakar sampah','Plastik sekali pakai','Kantong kain + hemat energi','Styrofoam'],answer:2,explain:'Kantong kain (reusable) + hemat energi.'},
+{q:'Mengapa kimia hijau penting untuk keberlanjutan?',options:['Keren','Kurangi limbah & polusi untuk generasi mendatang','Hemat biaya pribadi','Tren'],answer:1,explain:'Mendukung pembangunan berkelanjutan.'},
+{q:'Prediksi dampak jika industri tidak menerapkan kimia hijau:',options:['Lingkungan bersih','Limbah meningkat → risiko kesehatan & ekosistem','Tidak ada efek','Lebih efisien'],answer:1,explain:'Limbah kimia menumpuk → polusi air, udara, tanah.'}
+],
+f1:[
+{q:'Hasil mikrometer = 3,47 mm. Berapa AP?',options:['1','2','3','4'],answer:2,explain:'Semua angka bukan nol = AP. 3,47 → 3 AP.'},
+{q:'Massa 5,0 g (2 AP), volume 2,0 mL (2 AP). ρ=m/V, berapa AP hasil?',options:['1','2','3','4'],answer:1,explain:'Pembagian → AP paling sedikit = 2 AP. Hasil: 2,5 g/mL.'},
+{q:'Mengapa mikrometer lebih teliti dari jangka sorong?',options:['Lebih besar','Resolusi 0,01 mm vs 0,1 mm','Lebih mahal','Lebih ringan'],answer:1,explain:'Mikrometer 0,01 mm; jangka sorong 0,1 mm.'},
+{q:'72 km/jam = ... m/s',options:['10','15','20','25'],answer:2,explain:'72 × (1000/3600) = 20 m/s.'},
+{q:'Manakah besaran pokok?',options:['Massa & waktu','Berat & gaya','Kecepatan & massa','Gaya & waktu'],answer:0,explain:'Massa (kg) & waktu (s) = pokok.'},
+{q:'2,5 × 3,42 = ... (sesuai AP)',options:['8,55','8,6','8,550','9'],answer:1,explain:'2 AP terendah → 8,6.'},
+{q:'Mengapa pengukuran diulang beberapa kali lebih baik?',options:['Biar cepat','Mengurangi galat acak','Agar angka besar','Tidak ada gunanya'],answer:1,explain:'Rata-rata beberapa pengukuran mengurangi galat acak.'},
+{q:'1,5×10¹¹ m = ... km',options:['1,5×10⁸','1,5×10⁹','1,5×10¹⁴','1,5×10⁷'],answer:0,explain:'1 km = 10³ m. 1,5×10¹¹ / 10³ = 1,5×10⁸ km.'},
+{q:'Pengukuran panjang meja: 120,5 cm & 120,4 cm. Kesimpulan?',options:['Salah','Selisih wajar, ambil rata-rata','Salah satu bohong','Alat rusak'],answer:1,explain:'Selisih 0,1 cm dalam batas presisi alat. Rata-rata lebih akurat.'},
+{q:'Nilai benar 9,8. (a) 9,7 (b) 9,85. Mana lebih akurat?',options:['9,7','9,85','Sama','Tidak bisa'],answer:1,explain:'Selisih 9,85 dari 9,8 = 0,05; selisih 9,7 = 0,1.'}
+],
+f2:[
+{q:'Mobil dari diam dipercepat 2 m/s² selama 5 s. Jarak?',options:['10 m','20 m','25 m','50 m'],answer:2,explain:'s = v₀t + ½at² = 0 + ½(2)(25) = 25 m.'},
+{q:'Grafik v-t garis lurus naik menandakan...',options:['GLB','GLBB dipercepat','GLBB diperlambat','Diam'],answer:1,explain:'Kemiringan positif = percepatan konstan positif.'},
+{q:'Jalan 3 m timur, 4 m utara. Jarak & perpindahan?',options:['7 m & 5 m','5 m & 7 m','7 m & 7 m','4 m & 3 m'],answer:0,explain:'Jarak = 3+4 = 7. Perpindahan = √(3²+4²) = 5.'},
+{q:'Dua bola: dijatuhkan bebas & dilempar horizontal dari tinggi sama. Mana dulu?',options:['Dijatuhkan','Dilempar horizontal','Bersamaan','Tergantung massa'],answer:2,explain:'Gerak vertikal independen dari horizontal. Tiba bersamaan.'},
+{q:'Mobil 20 m/s direm dengan perlambatan 4 m/s². Waktu berhenti?',options:['2 s','3 s','4 s','5 s'],answer:3,explain:'v = v₀ + at → 0 = 20 − 4t → t = 5 s.'},
+{q:'Mengapa g dianggap konstan 10 m/s² untuk h kecil?',options:['Gravitasi nol','Aproksimasi, perubahan g kecil untuk h << R Bumi','Karena massa','Karena udara'],answer:1,explain:'Untuk ketinggian jauh lebih kecil dari radius Bumi, g konstan.'},
+{q:'Grafik s-t garis horizontal menandakan...',options:['Dipercepat','Diperlambat','Diam','GLB'],answer:2,explain:'s konstan terhadap waktu = diam.'},
+{q:'Bola dilempar vertikal 20 m/s (g=10). Ketinggian maks?',options:['10 m','15 m','20 m','40 m'],answer:2,explain:'h = v₀²/(2g) = 400/20 = 20 m.'},
+{q:'Bedakan jarak & perpindahan!',options:['Sama','Jarak skalar, perpindahan vektor','Jarak vektor, perpindahan skalar','Keduanya vektor'],answer:1,explain:'Jarak = lintasan (skalar). Perpindahan = garis lurus awal→akhir (vektor).'},
+{q:'Mobil A (20 m/s) & B (10 m/s) berangkat bersama. Setelah berapa detik A unggul 100 m?',options:['5 s','10 s','15 s','20 s'],answer:1,explain:'Selisih 10 m/s. 100/10 = 10 s.'}
+],
+f3:[
+{q:'Dua vektor sama 10 N, sudut 120°. Resultan?',options:['0 N','5 N','10 N','20 N'],answer:2,explain:'R = 2F cos(α/2) = 2(10)cos(60°) = 10 N.'},
+{q:'Vektor 20 N sudut 30° terhadap sumbu-x. Vx, Vy?',options:['17,3 & 10','10 & 17,3','20 & 20','5 & 17'],answer:0,explain:'Vx = 20 cos 30° ≈ 17,3. Vy = 20 sin 30° = 10.'},
+{q:'Jalan 3 km timur, 4 km utara. Perpindahan & arah?',options:['7 km timur','5 km arah 53° dari timur','5 km arah 37° dari timur','4 km utara'],answer:1,explain:'R = √(3²+4²) = 5 km. tan θ = 4/3 → θ ≈ 53° dari timur.'},
+{q:'Dua gaya 6 N & 8 N tegak lurus. Resultan?',options:['2 N','10 N','14 N','48 N'],answer:1,explain:'R = √(36+64) = 10 N (Pythagoras).'},
+{q:'Mengapa penjumlahan vektor beda dari skalar?',options:['Tidak berbeda','Vektor punya arah, dijumlah geometris','Vektor lebih kecil','Skalar lebih akurat'],answer:1,explain:'3 N + 4 N bisa 1 N sampai 7 N tergantung arah.'},
+{q:'Perahu 4 m/s menyeberang, arus 3 m/s. Kecepatan total?',options:['1','5','7','12'],answer:1,explain:'⊥ → R = √(4²+3²) = 5 m/s.'},
+{q:'Vektor A 6 N timur, B 8 N barat. Resultan?',options:['14 N timur','2 N timur','2 N barat','14 N barat'],answer:2,explain:'Berlawanan → selisih. 8-6 = 2 N ke barat.'},
+{q:'Kapan resultan 2 vektor maksimum?',options:['90°','180°','0° (searah)','45°'],answer:2,explain:'Sudut 0° → R = F₁ + F₂ (maks).'},
+{q:'Vx=5 N, Vy=5√3 N. Sudut terhadap sumbu-x?',options:['30°','45°','60°','90°'],answer:2,explain:'tan θ = Vy/Vx = √3 → θ = 60°.'},
+{q:'Mengapa perpindahan vektor tapi jarak skalar?',options:['Tidak beda','Perpindahan punya arah (awal→akhir), jarak hanya panjang','Jarak lebih kecil','Perpindahan lebih besar'],answer:1,explain:'Perpindahan memperhitungkan arah (vektor). Jarak = panjang lintasan (skalar).'}
+],
+f4:[
+{q:'Benda 5 kg ditarik 20 N, gesek 5 N. Percepatan?',options:['1','2','3','4'],answer:2,explain:'ΣF = 20-5 = 15 N. a = 15/5 = 3 m/s².'},
+{q:'Lift naik dipercepat 2 m/s² (g=10). Normal pada 5 kg?',options:['40','50','60','70'],answer:2,explain:'Naik dipercepat: N = m(g+a) = 5(10+2) = 60 N.'},
+{q:'Mengapa penumpang terdorong depan saat direm?',options:['Gaya dorong','Hukum I Newton — tubuh tetap bergerak','Gravitasi','Gesekan'],answer:1,explain:'Hukum I: tubuh cenderung mempertahankan gerak. Mobil melambat, tubuh lanjut.'},
+{q:'Benda 10 kg di bidang miring 30° (g=10). w sejajar bidang?',options:['50 N','86,6 N','100 N','10 N'],answer:0,explain:'w∥ = mg sin θ = 100 × 0,5 = 50 N.'},
+{q:'Pasangan aksi-reaksi bekerja pada...',options:['Benda sama','Dua benda berbeda','Selalu satu','Tidak tentu'],answer:1,explain:'Hukum III: pada dua benda berbeda. Kalau satu benda, bisa saling meniadakan.'},
+{q:'Sistem m₁=3 kg, m₂=2 kg, ditarik 20 N. Tegangan tali?',options:['8 N','12 N','20 N','30 N'],answer:0,explain:'a = 20/5 = 4 m/s². T = m₂a = 2×4 = 8 N (jika yang ditarik m₁).'},
+{q:'Benda meluncur turun bidang miring licin 30° (g=10). Percepatan?',options:['2','5','10','15'],answer:1,explain:'a = g sin θ = 10 × 0,5 = 5 m/s².'},
+{q:'Mengapa astronot terasa ringan di bulan?',options:['Massa berkurang','Gravitasi bulan lebih kecil','Tidak ada udara','Tidak ada gesekan'],answer:1,explain:'Massa tetap. Gravitasi bulan ≈ 1/6 bumi → w berkurang.'},
+{q:'Kotak 20 kg ditendang 40 N. Gesekan statis maks 30 N. Kotak...',options:['Bergerak dipercepat','Tetap diam','Bergerak konstan','Terangkat'],answer:0,explain:'F dorong 40 N > f_s maks 30 N → bergerak dipercepat.'},
+{q:'Mengapa kita bisa berjalan?',options:['Gravitasi','Kaki dorong bumi (aksi), bumi dorong kita (reaksi)','Karena udara','Berat badan'],answer:1,explain:'Hukum III: kaki dorong tanah ke belakang, tanah dorong kita ke depan.'}
+],
+f5:[
+{q:'Buah 2 kg jatuh dari 5 m (g=10). Ek saat menyentuh tanah?',options:['20 J','50 J','100 J','200 J'],answer:2,explain:'Ep = mgh = 100 J. Jatuh → Ek = 100 J (kekekalan energi).'},
+{q:'Gaya 50 N menarik 10 m, sudut 60°. Usaha?',options:['250 J','433 J','500 J','0'],answer:0,explain:'W = F·s·cos θ = 50×10×0,5 = 250 J.'},
+{q:'Motor 200 kg bergerak 10 m/s. Ek?',options:['1000 J','5000 J','10000 J','20000 J'],answer:2,explain:'Ek = ½mv² = ½(200)(100) = 10.000 J.'},
+{q:'Daya motor mengangkat 100 kg setinggi 5 m dalam 10 s (g=10)?',options:['100 W','250 W','500 W','5000 W'],answer:2,explain:'W = mgh = 5000 J. P = W/t = 500 W.'},
+{q:'Benda naik 10 m dengan v₀=20 m/s (g=10). v di puncak?',options:['0','5','10','14'],answer:3,explain:'½(400) = ½v² + 100 → v² = 200 → v ≈ 14 m/s.'},
+{q:'Mengapa gesekan membuat Em tidak kekal?',options:['Menambah energi','Mengubah energi jadi panas','Tidak berpengaruh','Menghilangkan massa'],answer:1,explain:'Energi mekanik berubah jadi panas karena gesekan.'},
+{q:'Mesin efisiensi 40% output 800 J. Input?',options:['320 J','1000 J','2000 J','3200 J'],answer:2,explain:'0,4 = 800/input → input = 2000 J.'},
+{q:'Bola 1 kg dilempar vertikal 10 m/s (g=10). Tinggi maks?',options:['2,5 m','5 m','10 m','20 m'],answer:1,explain:'½(100) = 10h → h = 5 m.'},
+{q:'Bedakan usaha positif, negatif, nol!',options:['Sama','Pos: searah; Neg: berlawanan; Nol: tegak lurus','Pos: gaya besar','Neg: gaya kecil'],answer:1,explain:'W+ searah perpindahan. W− berlawanan (gesekan). W=0 tegak lurus.'},
+{q:'Mengapa watt = J/s?',options:['Kebetulan','P = W/t, W dalam J, t dalam s → J/s','Watt = joule','Watt = newton'],answer:1,explain:'P = W/t. J/s = watt.'}
+],
+b1:[
+{q:'Mengapa virus tidak masuk 5 kingdom?',options:['Terlalu kecil','Bukan sel (aseluler)','Tidak punya DNA','Tidak bergerak'],answer:1,explain:'Virus tidak punya struktur sel → di luar sistem kingdom.'},
+{q:'Kelompok yang bisa kawin & menghasilkan keturunan fertil disebut...',options:['Genus','Spesies','Famili','Ordo'],answer:1,explain:'Definisi biologis spesies: interbreed fertile.'},
+{q:'Urutan takson besar→kecil...',options:['Kingdom→Filum→Kelas→Ordo→Famili→Genus→Spesies','Spesies→Genus→Famili','Kingdom→Genus→Spesies','Ordo→Kelas→Filum'],answer:0,explain:'K-F-K-O-F-G-S.'},
+{q:'Panthera leo, "Panthera" adalah...',options:['Spesies','Genus','Famili','Subspesies'],answer:1,explain:'Binomial: Genus (kapital) + spesies (kecil).'},
+{q:'Bakteri termasuk kingdom...',options:['Protista','Monera','Fungi','Animalia'],answer:1,explain:'Prokariotik → Monera.'},
+{q:'Mengapa klasifikasi penting?',options:['Biar rapi','Memudahkan identifikasi & komunikasi ilmiah','Agar sulit','Untuk ujian'],answer:1,explain:'Mempermudah studi keanekaragaman hayati.'},
+{q:'Dua organisme 1 genus, beda spesies. Bisa kawin fertil?',options:['Bisa','Tidak bisa','Mungkin','Tidak ada hubungan'],answer:1,explain:'Beda spesies → biasanya tidak menghasilkan keturunan fertil.'},
+{q:'Pembeda utama Plantae vs Fungi?',options:['Warna','Plantae autotrof, Fungi heterotrof','Ukuran','Lokasi'],answer:1,explain:'Plantae autotrof (fotosintesis), Fungi heterotrof.'},
+{q:'Mana lebih dekat: kucing–harimau atau kucing–anjing?',options:['Kucing–harimau','Kucing–anjing','Sama','Tidak bisa'],answer:0,explain:'Kucing & harimau famili Felidae. Anjing = Canidae.'},
+{q:'Mengapa klasifikasi modern terus berubah?',options:['Ilmuwan tidak sepakat','Data DNA ungkap kekerabatan lebih akurat','Klasifikasi lama salah semua','Biar ramai'],answer:1,explain:'DNA sequencing memberi data filogeni lebih presisi.'}
+],
+b4:[
+{q:'Mengapa antibiotik bisa bunuh bakteri tapi tidak virus?',options:['Virus kecil','Antibiotik target komponen sel (dinding/ribosom), virus bukan sel','Virus kebal','Virus di dalam sel'],answer:1,explain:'Antibiotik menyerang peptidoglikan, ribosom 70S. Virus bukan sel.'},
+{q:'Bakteri bentuk batang disebut...',options:['Kokus','Basil','Spirilum','Vibrio'],answer:1,explain:'Basil = batang (E. coli). Kokus = bulat. Spirilum = spiral. Vibrio = koma.'},
+{q:'Transfer DNA via kontak langsung (pili) disebut...',options:['Transformasi','Transduksi','Konjugasi','Fisi biner'],answer:2,explain:'Konjugasi: DNA via pili. Transformasi: ambil DNA lingkungan. Transduksi: via fage.'},
+{q:'Mengapa Archaea tidak terpengaruh penisilin?',options:['Besar','Dinding bukan peptidoglikan','DNA ganda','Tidak punya ribosom'],answer:1,explain:'Penisilin target peptidoglikan. Archaea tidak punya.'},
+{q:'Lactobacillus bulgaricus menguntungkan karena...',options:['Buat racun','Fermentasi yogurt','Penyakit','Urai plastik'],answer:1,explain:'Lactobacillus = fermentasi asam laktat. Yogurt, keju, kimchi.'},
+{q:'Jika bakteri kehilangan kapsul, kemampuan menyebabkan penyakit...',options:['Meningkat','Berkurang (kapsul lindungi dari imun)','Tidak berubah','Naik drastis'],answer:1,explain:'Kapsul = pelindung dari fagositosis. Tanpa kapsul, mudah dihancurkan.'},
+{q:'Bedakan Archaea vs Bakteri!',options:['Sama','Archaea: lipid bercabang, tanpa peptidoglikan; Bakteri: peptidoglikan','Archaea kecil','Bakteri lebih tua'],answer:1,explain:'Archaea: dinding bukan peptidoglikan, lipid bercabang, ekstremofil.'},
+{q:'Sumber utama perbedaan gram positif & negatif...',options:['Ukuran','Struktur & ketebalan peptidoglikan','Warna','DNA'],answer:1,explain:'Gram +: peptidoglikan tebal. Gram −: tipis + membran luar.'},
+{q:'Mengapa E. coli di usus sehat tapi mematikan di darah?',options:['Jahat','Strain & lokasi beda — di darah imun bereaksi ekstrem','Punya racun','Besar'],answer:1,explain:'Di usus = flora normal. Di darah = sepsis (syok).'},
+{q:'Mengapa bakteri bisa resisten antibiotik?',options:['Kebetulan','Mutasi & seleksi alam — yang tahan bertahan & berkembang','Kadaluarsa','Tidak bisa'],answer:1,explain:'Mutasi → sebagian tahan. Antibiotik bunuh yang lemah → yang tahan berkembang.'}
+],
+b5:[
+{q:'Mengapa jamur tidak termasuk tumbuhan?',options:['Kecil','Tidak fotosintesis & dinding kitin','Besar','Tumbuh di tanah'],answer:1,explain:'Jamur heterotrof & dinding kitin. Tumbuhan autotrof & selulosa.'},
+{q:'Rhizopus oryzae berperan dalam pembuatan...',options:['Yogurt','Tempe','Kecap','Keju'],answer:1,explain:'Rhizopus oryzae = jamur tempe.'},
+{q:'Ragi (Saccharomyces cerevisiae) dalam roti berfungsi...',options:['Warna','CO₂ dari fermentasi → adonan mengembang','Rasa','Vitamin'],answer:1,explain:'Fermentasi glukosa → CO₂ + alkohol.'},
+{q:'Jika ragi di lingkungan tanpa gula, hasil fermentasi...',options:['Sama','Tidak ada (butuh substrat gula)','Meningkat','Berubah warna'],answer:1,explain:'Fermentasi butuh substrat. Tanpa gula = tidak ada fermentasi.'},
+{q:'Jamur dengan spora di basidium termasuk...',options:['Zygomycota','Ascomycota','Basidiomycota','Deuteromycota'],answer:2,explain:'Basidiomycota: spora di basidium. Jamur tiram, jamur kuping.'},
+{q:'Penicillium notatum bermanfaat untuk...',options:['Tempe','Antibiotik penisilin','Roti','Urai plastik'],answer:1,explain:'Penicillium = sumber penisilin (Fleming).'},
+{q:'Mengapa jamur disebut dekomposer penting?',options:['Buat makanan','Urai bahan organik → daur ulang nutrisi','Hasilkan O₂','Bunuh bakteri'],answer:1,explain:'Jamur menguraikan sisa organik → nutrisi kembali ke tanah.'},
+{q:'Bedakan hifa dan miselium!',options:['Sama','Hifa: satu benang; Miselium: kumpulan hifa','Miselium: satu benang','Hifa: spora'],answer:1,explain:'Hifa = benang tunggal. Miselium = kumpulan hifa.'},
+{q:'Jika jamur patogen kebal antijamur, dampak...',options:['Tidak ada','Infeksi jamur sulit diobati','Jamur mati','Berkurang'],answer:1,explain:'Resistensi → infeksi sulit diobati (kandidiasis kronis).'},
+{q:'Mengapa jamur tumbuh cepat di makanan lembap?',options:['Kebetulan','Lembap + nutrisi = ideal untuk pertumbuhan & spora','Panas','Cahaya'],answer:1,explain:'Jamur butuh kelembapan + substrat + suhu hangat.'}
+],
+b6:[
+{q:'Protista mirip tumbuhan disebut...',options:['Protozoa','Alga','Fungi','Bakteri'],answer:1,explain:'Alga = protista fotosintetik.'},
+{q:'Alga merah (Rhodophyta) dimanfaatkan untuk...',options:['Sabun','Agar-agar & karagenan','Minyak','Kertas'],answer:1,explain:'Gelidium, Eucheuma → agar-agar.'},
+{q:'Plasmodium falciparum penyebab malaria termasuk...',options:['Rhizopoda','Flagellata','Ciliata','Sporozoa'],answer:3,explain:'Sporozoa = protozoa parasit tak bergerak.'},
+{q:'Mengapa Protista terpisah dari tumbuhan/hewan/jamur?',options:['Kecil','Eukariotik sederhana yang tidak cocok di kingdom lain','Tidak punya inti','Selalu parasit'],answer:1,explain:'Eukariotik sederhana yang tidak punya ciri khas kingdom lain.'},
+{q:'Amoeba bergerak menggunakan...',options:['Flagel','Silia','Pseudopodia','Tidak bergerak'],answer:2,explain:'Rhizopoda (Amoeba) → pseudopodia (kaki semu).'},
+{q:'Ciri khas Paramecium (Ciliata)...',options:['Silia (rambut getar)','Pseudopodia','Parasit obligat','Fotosintesis'],answer:0,explain:'Ciliata = protozoa bersilia.'},
+{q:'Jika fitoplankton di laut punah, dampak utama...',options:['Air jernih','Produsen utama hilang → rantai makanan laut terputus','Ikan banyak','Tidak berpengaruh'],answer:1,explain:'Fitoplankton = produsen utama laut + penghasil O₂ ±50% bumi.'},
+{q:'Alga penyebab "red tide" berbahaya karena...',options:['Berwarna merah','Toksik & habiskan O₂ saat blooming','Enak','Cepat reproduksi'],answer:1,explain:'Red tide → toksin + O₂ berkurang → ikan mati.'},
+{q:'Mengapa Protista disebut eukariotik sederhana?',options:['Prokariotik','Punya inti & organel bermembran tapi sederhana','Tanpa inti','Seperti bakteri'],answer:1,explain:'Eukariotik (nukleus + organel) tapi belum kompleks.'},
+{q:'Peran negatif Protista bagi kesehatan...',options:['Bantu pencernaan','Malaria, disentri amuba, penyakit tidur','Buat makanan','Hasilkan O₂'],answer:1,explain:'Protozoa patogen: Plasmodium, Entamoeba, Trypanosoma.'}
+],
+b7:[
+{q:'Yang termasuk abiotik...',options:['Jamur','Tumbuhan','Cahaya','Bakteri'],answer:2,explain:'Abiotik = tak hidup: cahaya, air, tanah, suhu.'},
+{q:'Urutan tingkatan ekologi kecil→besar...',options:['Populasi→Individu','Individu→Populasi→Komunitas→Ekosistem→Biosfer','Komunitas→Populasi','Ekosistem→Komunitas'],answer:1,explain:'Individu→Populasi→Komunitas→Ekosistem→Biosfer.'},
+{q:'Rantai padi→tikus→ular→elang. Ular berperan...',options:['Produsen','Konsumen I','Konsumen II','Dekomposer'],answer:2,explain:'Padi (produsen) → tikus (I) → ular (II) → elang (III).'},
+{q:'Mengapa produsen harus lebih banyak?',options:['Biar banyak','Energi 10% rule → produsen butuh jumlah besar','Produsen kuat','Tidak ada aturan'],answer:1,explain:'Energi menyusut di tiap trofi. Produsen paling banyak.'},
+{q:'Daur karbon melibatkan...',options:['Fotosintesis, respirasi, pembakaran','Nitrifikasi','Penguapan','Presipitasi'],answer:0,explain:'CO₂ → glukosa (fotosintesis) → respirasi/pembakaran → CO₂.'},
+{q:'Piramida energi selalu normal karena...',options:['Energi tidak bisa diciptakan','Energi berkurang di setiap transfer (10%)','Energi sama','Energi bertambah'],answer:1,explain:'Setiap transfer kehilangan energi (panas).'}, 
+{q:'Contoh simbiosis mutualisme...',options:['Kutu rambut','Remora & hiu','Rhizobium & polong','Benalu & pohon'],answer:2,explain:'Rhizobium (fiksasi N) ↔ kacang (karbohidrat) — kedua untung.'},
+{q:'Jika semua produsen hilang, dampak...',options:['Stabil','Rantai makanan kolaps','Konsumen jadi produsen','Dekomposer aktif'],answer:1,explain:'Produsen = basis energi semua ekosistem.'},
+{q:'Bioakumulasi DDT pada elang > produsen karena...',options:['Elang besar','DDT terakumulasi & tak terdegradasi → makin tinggi di trofi atas','Suka DDT','Dekomposer'],answer:1,explain:'Bioakumulasi: toksik persisten naik di trofi atas.'},
+{q:'Suksesi primer vs sekunder...',options:['Sama','Primer: dari lahan tanpa tanah; Sekunder: tanah sudah ada','Primer cepat','Sekunder lama'],answer:1,explain:'Primer: pionir (lumut, lichen). Sekunder: tanah sudah ada.'}
+],
+b8:[
+{q:'Bioteknologi konvensional menggunakan...',options:['Rekayasa genetika','Organisme langsung + proses sederhana','DNA sintetis','CRISPR'],answer:1,explain:'Konvensional: fermentasi tradisional (tempe, yoghurt).'},
+{q:'Contoh bioteknologi modern...',options:['Tempe','Yoghurt','Insulin rekombinan','Kecap'],answer:2,explain:'Insulin rekombinan = gen manusia di bakteri.'},
+{q:'Insulin rekombinan dibuat dengan...',options:['Ekstrak pankreas babi','Gen insulin dimasukkan ke E. coli → produksi insulin','Fermentasi ragi','Sintesis kimia'],answer:1,explain:'Rekayasa genetika: gen insulin → plasmid → E. coli.'},
+{q:'Kultur jaringan memanfaatkan sifat...',options:['Totipotensi sel tumbuhan','Mutasi acak','Fotosintesis','Respirasi'],answer:0,explain:'Totipotensi: setiap sel tumbuhan bisa jadi tanaman utuh.'},
+{q:'Tanaman transgenik adalah...',options:['Hasil persilangan biasa','DNA dimodifikasi dengan gen spesies lain','Mutan acak','Tanaman asli'],answer:1,explain:'Transgenik = gen asing disisipkan (Bt-cotton).'},
+{q:'Bioremediasi adalah...',options:['Pembuatan vaksin','Mikroba mengurai polutan','Kultur jaringan','Kloning'],answer:1,explain:'Bioremediasi: mikroba menguraikan limbah/polutan.'},
+{q:'Vaksin mRNA COVID-19 = contoh...',options:['Konvensional','Modern (generasi baru)','Fermentasi','Kultur jaringan'],answer:1,explain:'Vaksin mRNA = teknologi terbaru.'},
+{q:'Beda konvensional vs modern paling tepat...',options:['Ukuran','Konvensional: tanpa rekayasa genetik. Modern: dengan rekayasa genetik','Konvensional mahal','Modern murah'],answer:1,explain:'Kunci: ada/tidak manipulasi genetika.'},
+{q:'Dampak negatif GMO yang diperdebatkan...',options:['Pasti berbahaya','Keamanan pangan, dampak ekosistem, monopoli benih','Tidak ada','Semua setuju'],answer:1,explain:'Isu GMO: keamanan, gen escape, ketergantungan petani.'},
+{q:'Prediksi: bioteknologi 10 tahun ke depan didominasi...',options:['Fermentasi tradisional','CRISPR, AI-protein design, terapi gen, bioplastic','Tidak berubah','Kembali ke konvensional'],answer:1,explain:'Tren: gene editing, AI, terapi gen, biomaterial.'}
+],
+i1:[
+{q:'"I ___ English for 2 years." Pilihan tepat:',options:['study','studied','have studied','had studied'],answer:2,explain:'Aksi dari masa lalu, berlanjut sekarang → present perfect.'},
+{q:'Kapan pakai present perfect vs simple past?',options:['Sama','Perfect: relevan sekarang; Past: waktu spesifik','Perfect future','Past sekarang'],answer:1,explain:'Perfect = waktu tidak spesifik. Past = waktu spesifik (yesterday).'},
+{q:'"When I arrived, he ___ TV." Pilihan tepat:',options:['watches','watched','was watching','is watching'],answer:2,explain:'Aksi sedang berlangsung saat aksi lain → past continuous.'},
+{q:'"She has gone to Bali yesterday." Salahnya?',options:['Tidak ada','Present perfect tidak cocok "yesterday"','Gone harus went','Harus will'],answer:1,explain:'Present perfect = waktu tak spesifik. "Yesterday" → simple past: "She went."'},
+{q:'"I will call you when I ___ home." Pilihan tepat:',options:['arrive','arrived','will arrive','have arrived'],answer:0,explain:'Setelah "when" untuk masa depan → simple present.'},
+{q:'Beda "used to" dan "be used to"...',options:['Sama','Used to: kebiasaan lampau; Be used to: sudah terbiasa','Keduanya past','Keduanya present'],answer:1,explain:'"I used to smoke" (dulu merokok). "I am used to cold" (sudah terbiasa).'},
+{q:'"By next year, I ___ here for 5 years." Pilihan tepat:',options:['will work','work','will have worked','worked'],answer:2,explain:'Aksi selesai sebelum waktu masa depan → future perfect.'},
+{q:'"He is knowing the answer." Benar/salah?',options:['Benar','Salah, "know" stative verb tidak continuous','Benar tapi formal','Salah, harus knew'],answer:1,explain:'Stative verbs (know, love) tidak dipakai continuous. "He knows the answer."'},
+{q:'Ubah ke past perfect: "She left before I arrived."',options:['She leaves','She had left','She was leaving','She has left'],answer:1,explain:'Aksi lebih dulu → had + V3. "She had left before I arrived."'},
+{q:'Kapan pakai future continuous vs future perfect?',options:['Sama','Continuous: sedang di masa depan; Perfect: selesai sebelum waktu','Perfect formal','Continuous past'],answer:1,explain:'"At 8 PM I will be studying" (sedang). "By 8 PM I will have finished" (selesai).'}
+],
+i2:[
+{q:'Struktur narrative yang benar...',options:['Orientation–Complication–Resolution','Introduction–Body–Conclusion','Problem–Solution','Topic–Detail'],answer:0,explain:'Generic structure narrative: Orientation, Complication, Resolution.'},
+{q:'Tujuan utama narrative...',options:['Informasi fakta','Menghibur pembaca','Membujuk','Menginstruksi'],answer:1,explain:'Narrative = to entertain.'},
+{q:'Ciri kebahasaan narrative...',options:['Present tense, imperatif','Simple past, action verbs, dialogue','Future, imperative','Present perfect, passive'],answer:1,explain:'Simple past, action verbs, time connectives, dialogue.'},
+{q:'Beda narrative vs recount?',options:['Sama','Narrative fiksi (hiburan), recount faktual (laporan)','Narrative panjang','Recount seru'],answer:1,explain:'Narrative = fiksi. Recount = faktual.'},
+{q:'"Once upon a time..." biasanya di bagian...',options:['Complication','Orientation','Resolution','Coda'],answer:1,explain:'Orientation = pengenalan tokoh, latar, waktu.'},
+{q:'Moral value biasanya di bagian...',options:['Orientation','Complication','Resolution/Coda','Judul'],answer:2,explain:'Pesan moral ada di resolution atau coda.'},
+{q:'Mengapa narrative pakai past tense?',options:['Lebih mudah','Cerita sudah "terjadi" di masa lalu','Formal','Karena Inggris'],answer:1,explain:'Cerita = peristiwa yang sudah terjadi → past tense.'},
+{q:'Complication cerita Cinderella adalah...',options:['Punya ibu peri','Dilarang ke pesta & kehilangan sepatu','Menikah','Tinggal di istana'],answer:1,explain:'Konflik utama: dilarang ke pesta, kehilangan sepatu kaca.'},
+{q:'Beda direct & indirect speech...',options:['Sama','Direct: "..." (kutipan); Indirect: reported (parafrase)','Direct panjang','Indirect formal'],answer:1,explain:'Direct: "I will help you," said the prince. Indirect: The prince said he would help her.'},
+{q:'Jika narrative tidak punya complication, teks itu...',options:['Tetap narrative','Bukan narrative, mungkin descriptive/recount','Lebih bagus','Cerita biasa'],answer:1,explain:'Complication = ciri utama narrative. Tanpa itu, bukan narrative.'}
+],
+i3:[
+{q:'"My cat, Luna, is a Persian with soft white fur." Ini identification atau description?',options:['Identification','Description','Keduanya','Bukan'],answer:0,explain:'Memperkenalkan objek spesifik (Luna, kucing Persian) → identification.'},
+{q:'Mana descriptive, mana report?',options:['Sama','"My school" = descriptive; "Schools in Indonesia" = report','Kebalikannya','Keduanya report'],answer:1,explain:'"My school" = spesifik. "Schools" = umum.'},
+{q:'Tense utama descriptive...',options:['Simple past','Simple present','Future','Past perfect'],answer:1,explain:'Simple present karena objek masih ada.'},
+{q:'Mengapa descriptive tidak pakai complication?',options:['Tidak penting','Tujuan menggambarkan, bukan menceritakan konflik','Salah tulis','Hanya narrative punya struktur'],answer:1,explain:'Descriptive = menggambarkan tanpa konflik.'},
+{q:'Kalimat paling cocok untuk descriptive tentang pantai?',options:['"Once upon a time..."','"Kuta Beach has soft white sand..."','"First, boil..."','"The meeting will be held..."'],answer:1,explain:'A=narrative, C=procedure, D=announcement. B=descriptive.'},
+{q:'Jika descriptive ditulis past tense, masalahnya?',options:['Tidak ada','Terkesan objek sudah tidak ada/berubah','Lebih bagus','Formal'],answer:1,explain:'Descriptive umumnya present tense karena objek masih ada.'},
+{q:'Mana yang BUKAN adjective dalam descriptive?',options:['Beautiful','Tall','Quickly','Bright'],answer:2,explain:'Quickly = adverb. Adjective: beautiful, tall, bright.'},
+{q:'Tujuan utama descriptive...',options:['Menghibur','Menggambarkan objek detail','Membujuk','Menginstruksi'],answer:1,explain:'To describe a particular thing/person/place.'},
+{q:'Beda "my mother" vs "mothers" dalam konteks descriptive vs report?',options:['Sama','"My mother" = descriptive (spesifik); "mothers" = report (umum)','Kebalikannya','Keduanya report'],answer:1,explain:'"My" = spesifik = descriptive. "Mothers" = umum = report.'},
+{q:'Mengapa descriptive pakai specific noun?',options:['Kebetulan','Fokus pada satu objek spesifik agar pembaca membayangkan detail','Lebih mudah','Formal'],answer:1,explain:'Descriptive = spesifik. "My cat Luna" bukan "cats in general".'}
+],
+i4:[
+{q:'"Last weekend, I visited my grandmother in Bandung." Ini bagian apa?',options:['Orientation','Events','Reorientation','Complication'],answer:0,explain:'Menyebut siapa, kapan, di mana = orientation.'},
+{q:'Time connective cocok untuk recount?',options:['However, therefore','First, then, after that, finally','If, unless','Because, since'],answer:1,explain:'Recount = kronologis. Time connectives: first, then, finally.'},
+{q:'Bedakan recount & narrative!',options:['Sama','Recount: faktual & kronologis; Narrative: fiktif & konflik','Recount seru','Narrative pendek'],answer:1,explain:'Recount = cerita ulang kejadian nyata. Narrative = fiksi dengan complication.'},
+{q:'Tense utama recount...',options:['Present','Past','Future','Perfect'],answer:1,explain:'Simple past — cerita kejadian yang sudah lewat.'},
+{q:'Mana recount text?',options:['"Snow White"','"My Trip to Bali Last Month"','"Making coffee"','"Why recycle"'],answer:1,explain:'A=narrative, C=procedure, D=analytical exposition. B=recount.'},
+{q:'Reorientation dalam recount adalah...',options:['Konflik','Pembuka','Penutup/kesimpulan (opsional)','Klimaks'],answer:2,explain:'Reorientation = bagian akhir, kesan/kesimpulan (opsional).'},
+{q:'Mengapa recount pakai action verbs?',options:['Kebetulan','Menceritakan aksi (went, visited, bought)','Formal','Panjang'],answer:1,explain:'Recount = peristiwa nyata → action verbs.'},
+{q:'Recount tanpa "events" jadi apa?',options:['Tetap recount','Bukan recount — inti hilang','Lebih bagus','Lebih pendek'],answer:1,explain:'Events = inti recount. Tanpa events, bukan recount.'},
+{q:'Bedakan personal vs factual recount!',options:['Sama','Personal: pengalaman sendiri; Factual: laporan kejadian nyata','Personal formal','Factual seru'],answer:1,explain:'Personal = pengalaman pribadi. Factual = laporan faktual (biografi).'},
+{q:'Mengapa recount & narrative sering tertukar?',options:['Sama','Keduanya cerita lampau, tapi recount faktual tanpa konflik, narrative fiksi dengan konflik','Kebetulan','Keduanya fiksi'],answer:1,explain:'Kunci: complication (narrative) vs tidak ada (recount).'}
+],
+i5:[
+{q:'Announcement harus jawab 5W1H. Mana BUKAN bagian?',options:['What','When','Why','How much'],answer:3,explain:'5W1H = What, When, Where, Who, Why, How.'},
+{q:'"All students are required to attend the meeting." Ini kalimat apa?',options:['Title','Body','Contact','Closing'],answer:1,explain:'Kalimat ini = body (isi pengumuman).'},
+{q:'Mana paling cocok untuk announcement sekolah?',options:['"Once upon a time..."','"SCHOOL TRIP: All grade 10 students..."','"First, boil..."','"My cat Luna is..."'],answer:1,explain:'A=narrative, C=procedure, D=descriptive. B=announcement.'},
+{q:'Bedakan announcement & notice!',options:['Sama','Announcement: info lengkap; Notice: singkat, aturan/peringatan','Notice formal','Announcement pendek'],answer:1,explain:'Announcement = informasi acara. Notice = peringatan/aturan.'},
+{q:'Tense yang sering dipakai announcement...',options:['Simple past','Simple present & future','Past perfect','Present perfect'],answer:1,explain:'Simple present (fakta) & future (akan datang).'},
+{q:'Mengapa announcement pakai imperatif?',options:['Kebetulan','Mengajak/memerintah pembaca (Join us! Come to!)','Formal','Panjang'],answer:1,explain:'Imperative = ajakan/instruksi.'},
+{q:'Announcement tanpa contact person, dampaknya...',options:['Tidak masalah','Pembaca tidak bisa hubungi panitia → kurang lengkap','Lebih bagus','Formal'],answer:1,explain:'Contact = bagian penting agar pembaca bisa konfirmasi.'},
+{q:'Mana announcement, mana descriptive?',options:['Sama','"School will be closed Monday" = announcement; "My school has a large garden" = descriptive','Kebalikannya','Keduanya announcement'],answer:1,explain:'Announcement = info kejadian. Descriptive = menggambarkan.'},
+{q:'Bagian "Title" dalam announcement berfungsi...',options:['Penutup','Menarik perhatian & ringkas isi','Kontak','Isi'],answer:1,explain:'Title = judul singkat yang menarik perhatian.'},
+{q:'Pembeda announcement dari surat pribadi?',options:['Panjang','Announcement: publik & terbuka; Surat pribadi: 1 orang & privat','Formal','Bahasa'],answer:1,explain:'Announcement = audiens publik. Surat pribadi = personal.'}
+],
+i6:[
+{q:'Ubah ke passive: "The chef cooks the meal."',options:['The meal cooked the chef.','The meal is cooked by the chef.','The chef is cooked.','The meal was cooked.'],answer:1,explain:'Simple present passive: is + V3 (cooked). Objek "the meal" jadi subjek.'},
+{q:'Ubah ke passive: "They built this house in 1990."',options:['This house built in 1990.','This house was built in 1990.','This house is built.','They were built this house.'],answer:1,explain:'Simple past passive: was/were + V3 (built).'},
+{q:'"The report ___ by the team yesterday."',options:['wrote','was written','is written','writes'],answer:1,explain:'Simple past passive: was + V3 (written). "Yesterday" = past.'},
+{q:'Kapan passive lebih tepat?',options:['Selalu lebih baik','Pelaku tidak diketahui, fokus tindakan, formal/ilmiah','Hanya lisan','Tidak pernah'],answer:1,explain:'Passive saat pelaku tidak penting/diketahui, atau fokus aksi.'},
+{q:'Ubah ke active: "The letter was sent by John."',options:['John was sent the letter.','John sent the letter.','John is sent.','The letter sent John.'],answer:1,explain:'Active: subjek = "by John". "John sent the letter."'},
+{q:'Passive dari "Someone has stolen my bike."',options:['My bike has stolen.','My bike has been stolen.','My bike is stolen.','My bike was stolen.'],answer:1,explain:'Present perfect passive: has/have been + V3 (stolen).'},
+{q:'Manakah passive? A. "She is writing a letter." B. "The letter is written."',options:['A','B','Keduanya','Tidak ada'],answer:1,explain:'A = active (is writing). B = passive (is written).'},
+{q:'"English ___ all over the world."',options:['speaks','is spoken','was spoke','has spoke'],answer:1,explain:'Simple present passive: is + V3 (spoken).'},
+{q:'Mengapa passive sering dipakai di scientific writing?',options:['Lebih panjang','Fokus proses/hasil, bukan pelaku yang tidak penting','Lebih mudah','Formal saja'],answer:1,explain:'Ilmiah: "The solution was heated to 100°C." Fokus prosedur.'},
+{q:'Ubah ke passive: "They will announce the winner tomorrow."',options:['The winner will announce.','The winner will be announced tomorrow.','The winner is announced.','The winner was announced.'],answer:1,explain:'Simple future passive: will be + V3 (announced).'}
+],
+i7:[
+{q:'"I\'m going to study medicine." Ini expressing apa?',options:['Opinion','Intention','Agreement','Disagreement'],answer:1,explain:'"Be going to + V1" = expressing intention (rencana).'},
+{q:'Bedakan "will" dan "be going to"!',options:['Sama','Will: spontan; Be going to: rencana','Will formal','Be going to past'],answer:1,explain:'"The phone is ringing. I will answer" (spontan) vs "I am going to study" (rencana).'},
+{q:'Kalimat expressing intention adalah...',options:['I think it\'s good.','I plan to visit Bali.','It was nice.','How are you?'],answer:1,explain:'"Plan to + V1" = intention. A = opinion. C = greeting.'},
+{q:'"In my opinion, this movie is boring." Ini expressing...',options:['Intention','Opinion','Greeting','Agreement'],answer:1,explain:'"In my opinion" = menandai expressing opinion.'},
+{q:'Ungkapan SETUJU adalah...',options:['I don\'t think so','I disagree','Exactly!','I\'m not sure'],answer:2,explain:'"Exactly!" = setuju. Lainnya = tidak setuju/ragu.'},
+{q:'"I don\'t think so." Ini ungkapan...',options:['Setuju','Tidak setuju','Intention','Greeting'],answer:1,explain:'"I don\'t think so" = disagree.'},
+{q:'Cara ask for opinion...',options:['I agree with you.','What do you think about this?','I plan to go.','I will do it.'],answer:1,explain:'"What do you think about...?" = asking for opinion.'},
+{q:'Manakah BUKAN expressing intention?',options:['I will go.','I plan to visit.','I intend to apply.','I agree with you.'],answer:3,explain:'"I agree" = expressing agreement. Lainnya = intention.'},
+{q:'"I hope to pass the exam." Ini expressing...',options:['Opinion','Intention (harapan/keinginan)','Greeting','Surprise'],answer:1,explain:'"Hope to + V1" = expressing intention/harapan.'},
+{q:'Beda "I\'m going to be a doctor" vs "I will be a doctor"?',options:['Sama','Going to: rencana kuat; Will: prediksi/keinginan','Will lebih serius','Going to past'],answer:1,explain:'Going to = rencana/tekad. Will = prediksi/keyakinan.'}
+]
+};
+
+// ==================== SUBJECTS (latihan cepat) ====================
+const SUBJECTS={
+inggris:{name:'Bahasa Inggris',icon:'🇬🇧',color:'#3b82f6',
+questions:[
+{q:'She ___ to school every day.',options:['go','goes','going','gone'],answer:1,explain:'She (orang ketiga tunggal) → goes.'},
+{q:'Past tense of "buy"?',options:['buyed','bought','buied','buying'],answer:1,explain:'Irregular: buy → bought.'},
+{q:'Comparative of "good"?',options:['gooder','more good','better','best'],answer:2,explain:'Good → better → best.'},
+{q:'I saw ___ elephant.',options:['a','an','the','—'],answer:1,explain:'"Elephant" mulai bunyi vokal → "an".'},
+{q:'I am interested ___ science.',options:['on','at','in','with'],answer:2,explain:'Baku: interested in.'}],
+flashcards:[
+{front:'Simple Present',back:'S + V1 (s/es he/she/it).'},
+{front:'Simple Past',back:'S + V2. Aksi masa lalu.'},
+{front:'Present Perfect',back:'S + have/has + V3.'},
+{front:'Comparative/Superlative',back:'-er/more (bigger) vs -est/most (biggest).'},
+{front:'Articles',back:'a/an (baru), the (spesifik).'}]},
+kimia:{name:'Kimia',icon:'⚗️',color:'#14b8a6',
+questions:[
+{q:'Partikel positif atom?',options:['elektron','neutron','proton','ion'],answer:2,explain:'Proton bermuatan +1 di inti.'},
+{q:'Ikatan serah terima elektron?',options:['kovalen','ionik','logam','hidrogen'],answer:1,explain:'Ikatan ionik = transfer elektron.'},
+{q:'Fe = ?',options:['Fosfor','Besi','Fluor','Fermium'],answer:1,explain:'Fe = Ferrum = Besi.'},
+{q:'H₂O tersusun dari...',options:['1H, 2O','2H, 1O','2H, 2O','1H, 1O'],answer:1,explain:'H₂O = 2 atom H + 1 atom O.'},
+{q:'Gas mulia golongan...',options:['IA','VIIA','VIIIA','IB'],answer:2,explain:'VIIIA = gas mulia.'}],
+flashcards:[
+{front:'Proton',back:'+1, di inti. Jumlah = nomor atom.'},
+{front:'Ikatan Ionik',back:'Serah terima e⁻. NaCl.'},
+{front:'Ikatan Kovalen',back:'Pemakaian bersama e⁻. H₂O.'},
+{front:'Konfigurasi',back:'Pengisian 2, 8, 18, 32.'},
+{front:'Gas Mulia',back:'VIIIA: He, Ne, Ar. Stabil (oktet).'}]},
+fisika:{name:'Fisika',icon:'⚛️',color:'#f97316',
+questions:[
+{q:'Satuan SI panjang?',options:['cm','km','meter','inci'],answer:2,explain:'SI panjang = meter (m).'},
+{q:'Besaran dengan nilai + arah?',options:['skalar','vektor','turunan','pokok'],answer:1,explain:'Vektor: kecepatan, gaya, perpindahan.'},
+{q:'Hukum Newton I = hukum...',options:['Aksi-reaksi','Kelembaman','Percepatan','Gravitasi'],answer:1,explain:'Hukum I = kelembaman (inertia).'},
+{q:'Satuan gaya?',options:['Joule','Watt','Newton','Pascal'],answer:2,explain:'Gaya = Newton (N).'},
+{q:'Besaran turunan?',options:['massa','waktu','panjang','kecepatan'],answer:3,explain:'Kecepatan = panjang/waktu → turunan.'}],
+flashcards:[
+{front:'Besaran Pokok (7)',back:'Panjang, Massa, Waktu, Suhu, Kuat Arus, Intensitas Cahaya, Jumlah Zat.'},
+{front:'Vektor',back:'Nilai + arah: kecepatan, gaya, perpindahan.'},
+{front:'Hukum Newton I',back:'ΣF=0 → diam atau GLB.'},
+{front:'Hukum Newton II',back:'ΣF = m × a.'},
+{front:'Hukum Newton III',back:'F aksi = −F reaksi.'}]},
+biologi:{name:'Biologi',icon:'🧬',color:'#ec4899',
+questions:[
+{q:'Ilmu klasifikasi?',options:['Ekologi','Taksonomi','Genetika','Anatomi'],answer:1,explain:'Taksonomi = pengelompokan.'},
+{q:'Bakteri kingdom...',options:['Protista','Fungi','Monera','Plantae'],answer:2,explain:'Bakteri prokariotik → Monera.'},
+{q:'Organel energi?',options:['Ribosom','Mitokondria','Nukleus','Lisosom'],answer:1,explain:'Mitokondria = powerhouse.'},
+{q:'Proses tumbuhan buat makanan?',options:['Respirasi','Fotosintesis','Transpirasi','Fermentasi'],answer:1,explain:'Fotosintesis dengan cahaya.'},
+{q:'Komponen biotik?',options:['Air','Tanah','Cahaya','Tumbuhan'],answer:3,explain:'Biotik = makhluk hidup.'}],
+flashcards:[
+{front:'5 Kingdom',back:'Monera, Protista, Fungi, Plantae, Animalia.'},
+{front:'Prokariotik vs Eukariotik',back:'Pro: tanpa membran inti. Euk: ada membran inti.'},
+{front:'Organel Sel',back:'Mitokondria (energi), Ribosom (protein), Nukleus (inti).'},
+{front:'Fotosintesis',back:'6CO₂ + 6H₂O + cahaya → C₆H₁₂O₆ + 6O₂.'},
+{front:'Ekosistem',back:'Hubungan makhluk hidup dengan lingkungan.'}]}
+};
+
+// ==================== STATE ====================
+const STORAGE_KEY='studyup_v2';
+const DEFAULT_STATE={
+xp:0,streak:0,lastStudyDate:null,studyDays:[],
+subjectStats:{inggris:{answered:0,correct:0,quizzes:0,cards:0},kimia:{answered:0,correct:0,quizzes:0,cards:0},fisika:{answered:0,correct:0,quizzes:0,cards:0},biologi:{answered:0,correct:0,quizzes:0,cards:0}},
+totalQuizzes:0,totalCards:0,lastActiveDate:null,dailyLog:{},
+materialsDone:{},materialScores:{},lastExamDate:null,examHistory:[],
+missedDays:[],punishmentActive:false,materialReading:{}
+};
+let state=loadState();
+function loadState(){try{const s=JSON.parse(localStorage.getItem(STORAGE_KEY));if(s)return{...JSON.parse(JSON.stringify(DEFAULT_STATE)),...s,subjectStats:{...DEFAULT_STATE.subjectStats,...(s.subjectStats||{})}};}catch(e){}return JSON.parse(JSON.stringify(DEFAULT_STATE));}
+function saveState(){localStorage.setItem(STORAGE_KEY,JSON.stringify(state));}
+
+// ==================== HELPERS ====================
+function todayStr(d){d=d||new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function daysBetween(a,b){return Math.floor((new Date(b)-new Date(a))/(1000*60*60*24));}
+function todayLog(){const t=todayStr();if(!state.dailyLog[t])state.dailyLog[t]={activities:0,slots:{}};return state.dailyLog[t];}
+function completeSlot(h){const log=todayLog();if(!log.slots[h]){log.slots[h]=true;log.activities++;saveState();}}
+function getTodaySlotCount(){return Object.values(todayLog().slots||{}).filter(Boolean).length;}
+function addStudyDay(){const t=todayStr();if(!state.studyDays.includes(t)){state.studyDays.push(t);const y=new Date();y.setDate(y.getDate()-1);if(state.lastStudyDate===todayStr(y))state.streak++;else if(state.lastStudyDate!==t)state.streak=1;state.lastStudyDate=t;}saveState();}
+function addXP(n){state.xp+=n;saveState();updateHeader();}
+function level(){return Math.floor(state.xp/100)+1;}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function countdownDays(){const now=new Date();let t=new Date(now.getFullYear(),0,12);if(t<now)t=new Date(now.getFullYear()+1,0,12);return{days:Math.ceil((t-now)/(1000*60*60*24))};}
+function examAvailable(){if(!state.lastExamDate)return Object.keys(state.materialsDone).length>=1;return daysBetween(state.lastExamDate,todayStr())>=2;}
+function daysUntilExam(){if(!state.lastExamDate)return 0;const d=daysBetween(state.lastExamDate,todayStr());return Math.max(0,2-d);}
+
+function checkDailyRollover(){
+const today=todayStr();
+if(state.lastActiveDate&&state.lastActiveDate!==today){
+const start=new Date(state.lastActiveDate);const end=new Date(today);
+for(let d=new Date(start);d<end;d.setDate(d.getDate()+1)){
+const ds=todayStr(d);const log=state.dailyLog[ds];
+const slots=log?Object.values(log.slots||{}).filter(Boolean).length:0;
+if(slots<4&&!state.missedDays.includes(ds))state.missedDays.push(ds);
+}
+checkPunishment();
+}
+if(!state.dailyLog[today])state.dailyLog[today]={activities:0,slots:{}};
+state.lastActiveDate=today;saveState();
+}
+function checkPunishment(){const sorted=[...state.missedDays].sort();for(let i=1;i<sorted.length;i++){if(daysBetween(sorted[i-1],sorted[i])===1){state.punishmentActive=true;return;}}}
+
+function updateHeader(){
+document.getElementById('streakVal').textContent=state.streak;
+document.getElementById('levelVal').textContent=level();
+document.getElementById('xpVal').textContent=state.xp;
+const inLvl=state.xp%100;
+document.getElementById('xpFill').style.width=inLvl+'%';
+document.getElementById('xpText').textContent=inLvl+'/100 XP menuju Level '+(level()+1);
+const h=new Date().getHours();
+let g='Semangat!';
+if(h<11)g='Pagi ☀️';else if(h<15)g='Siang 🌤️';else if(h<19)g='Sore 🌇';else g='Malam 🌙';
+document.getElementById('greeting').textContent=g;
+}
+
+// ==================== TABS ====================
+let currentTab='home';
+document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>switchTab(t.dataset.tab)));
+function switchTab(name){
+currentTab=name;
+document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t.dataset.tab===name));
+['Home','Materi','Ujian','Latihan','Progres'].forEach(v=>{
+const el=document.getElementById('view'+v);
+if(el)el.classList.toggle('hidden',v.toLowerCase()!==name);
+});
+if(name==='home')renderHome();
+if(name==='materi')renderMateri();
+if(name==='ujian')renderUjian();
+if(name==='latihan')renderLatihan();
+if(name==='progres')renderProgres();
+}
+
+// ==================== HOME ====================
+function renderHome(){
+const cd=countdownDays();
+const nowHour=new Date().getHours();
+const slotCount=getTodaySlotCount();
+const target=4;
+let schedHtml='';
+SCHEDULE.forEach(s=>{
+const done=todayLog().slots[s.hour];
+const isNow=!done&&nowHour>=s.hour-1&&nowHour<s.hour+2;
+const isPast=nowHour>=s.hour+1&&!done;
+const cls=`schedule-item ${done?'done':''} ${isNow?'now':''} ${isPast?'past':''}`;
+schedHtml+=`<div class="${cls}"><div class="slot-time">${s.time}</div><div class="slot-body"><div class="slot-title">${s.icon} ${s.title}</div><div class="slot-desc">${s.desc}</div></div><div class="slot-status">${done?'✅':(isNow?'⏰':'⏳')}</div></div>`;
+});
+let punishHtml='';
+if(state.punishmentActive){
+punishHtml=`<div class="punishment-banner"><h3>⚠️ PUNISHMENT MODE</h3><p>Kamu bolos belajar 2 hari berturut-turut! Selesaikan 15 soal HOTS untuk "bayar utang".</p><button class="btn btn-red btn-block" onclick="startPunishment()">🔥 Mulai Punishment Quiz</button></div>`;
+}
+const pct=Math.min(100,(slotCount/target)*100);
+document.getElementById('viewHome').innerHTML=`
+<div class="countdown"><div class="num">${cd.days}</div><div class="lbl">hari lagi menuju 12 Januari 🎯</div></div>
+${punishHtml}
+<div class="card"><div class="card-title">📌 Target Hari Ini: ${slotCount}/${target} slot</div><div class="prog"><div class="prog-fill" style="width:${pct}%;background:${pct>=100?'var(--green)':'var(--yellow)'}"></div></div><div style="font-size:12px;color:var(--muted);margin-top:8px;">${pct>=100?'✅ Target tercapai!':'Selesaikan minimal 4 dari 6 slot agar hari ini tidak gagal.'}</div></div>
+<div class="card-title" style="margin-top:16px;">⏰ Jadwal Hari Ini</div>${schedHtml}
+<div class="card" style="margin-top:16px;background:linear-gradient(135deg,rgba(139,92,246,.15),rgba(236,72,153,.15));border:1px solid rgba(139,92,246,.3);"><div style="font-size:13px;line-height:1.6;">💡 <b>Tips:</b> Jam 11 = materi baru, jam 1 = HOTS, jam 3 = review, jam 5 = flashcard, jam 8 = ujian (tiap 2 hari), jam 10 = check-in. Konsisten > intens!</div></div>
+`;
+}
+
+// ==================== MATERI ====================
+let materiView='list';
+let materiActive=null;
+function renderMateri(){
+const v=document.getElementById('viewMateri');
+if(materiView==='list'){
+const groups={};
+MATERIALS.forEach(m=>{if(!groups[m.mapel])groups[m.mapel]=[];groups[m.mapel].push(m);});
+let html=`<div class="card-title">📚 Materi Kelas 10 SMA</div>`;
+const mapelOrder=['kimia','fisika','biologi','inggris'];
+mapelOrder.forEach(mapel=>{
+if(!groups[mapel])return;
+const subj=SUBJECTS[mapel];
+html+=`<div style="font-size:12px;color:${subj.color};font-weight:700;margin:14px 0 8px;">${subj.icon} ${subj.name}</div>`;
+groups[mapel].forEach(m=>{
+const done=state.materialsDone[m.id];
+const score=state.materialScores[m.id];
+html+=`<div class="material-card ${done?'done':''}" onclick="openMaterial('${m.id}')"><div class="mat-icon">${m.icon}</div><div class="mat-info"><div class="mat-title">${m.title}</div><div class="mat-mapel">10 soal HOTS</div></div><div class="mat-badge ${done?'done':''}">${done?(score?score.correct+'/'+score.answered:'✓'):'→'}</div></div>`;
+});
+});
+v.innerHTML=html;
+}else if(materiView==='detail'){
+const m=MATERIALS.find(x=>x.id===materiActive);
+if(!m){materiView='list';renderMateri();return;}
+const hasRead=state.materialReading[m.id];
+const done=state.materialsDone[m.id];
+v.innerHTML=`
+<button class="btn btn-ghost btn-sm" onclick="materiView='list';renderMateri();" style="margin-bottom:12px;">← Kembali</button>
+<div class="card">
+<div style="display:flex;align-items:center;gap:12px;margin-bottom:14px;"><div class="mat-icon">${m.icon}</div><div><div style="font-size:16px;font-weight:800;">${m.title}</div><div style="font-size:11px;color:var(--muted);">${SUBJECTS[m.mapel].name} · 10 HOTS</div></div></div>
+<div class="mat-content">${m.content}</div>
+${!hasRead?`<button class="btn btn-primary btn-block" style="margin-top:16px;" onclick="markRead('${m.id}')">✅ Sudah baca, mulai 10 soal HOTS</button>`:`<div class="success-box" style="margin-top:16px;">✅ Kamu sudah membaca materi ini. Siap kerja HOTS?</div><button class="btn btn-primary btn-block" style="margin-top:10px;" onclick="startHOTS('${m.id}')">🧠 Mulai 10 Soal HOTS</button>${done?`<div class="info-box" style="margin-top:10px;">Skor terakhir: <b>${state.materialScores[m.id]?.correct||0}/${state.materialScores[m.id]?.answered||0}</b></div>`:''}`}
+</div>`;
+}else if(materiView==='hots'){renderHOTS();}
+}
+function openMaterial(id){materiActive=id;materiView='detail';renderMateri();}
+function markRead(id){state.materialReading[id]=true;addXP(15);completeSlot(11);addStudyDay();saveState();renderMateri();}
+
+// ==================== HOTS QUIZ ====================
+let hotsState=null;
+function startHOTS(id){
+const m=MATERIALS.find(x=>x.id===id);
+if(!m)return;
+hotsState={materialId:id,questions:HOTS[id]||[],current:0,score:0};
+materiView='hots';
+renderMateri();
+}
+function renderHOTS(){
+const v=document.getElementById('viewMateri');
+const s=hotsState;
+if(!s){materiView='list';renderMateri();return;}
+if(s.current>=s.questions.length){
+const total=s.questions.length;
+state.materialsDone[s.materialId]=true;
+state.materialScores[s.materialId]={answered:total,correct:s.score,passed:s.score>=7};
+addXP(s.score>=7?50:20);
+completeSlot(13);
+addStudyDay();
+saveState();
+v.innerHTML=`<div class="card result-box"><div class="result-emoji">${s.score>=8?'🏆':s.score>=6?'🎉':s.score>=4?'💪':'📚'}</div><div class="result-score" style="color:${s.score>=7?'var(--green)':s.score>=5?'var(--yellow)':'var(--red)'}">${s.score}/${total}</div><div class="result-msg">${s.score>=8?'Luar biasa! Materi dikuasai.':s.score>=6?'Bagus! Sedikit lagi sempurna.':s.score>=4?'Pelajari lagi bagian salah.':'Jangan menyerah! Baca ulang materi.'}</div><div style="display:flex;gap:8px;"><button class="btn btn-ghost" style="flex:1;" onclick="startHOTS('${s.materialId}')">🔄 Ulangi</button><button class="btn btn-primary" style="flex:1;" onclick="materiView='list';renderMateri();">✓ Selesai</button></div></div><div class="card" style="text-align:center;">+${s.score>=7?50:20} XP ✨</div>`;
+hotsState=null;
+return;
+}
+const q=s.questions[s.current];
+let optsHtml='';
+q.options.forEach((opt,i)=>{optsHtml+=`<div class="quiz-opt" data-idx="${i}" onclick="answerHOTS(${i})"><span class="letter">${String.fromCharCode(65+i)}</span><span>${opt}</span></div>`;});
+v.innerHTML=`<button class="btn btn-ghost btn-sm" onclick="if(confirm('Keluar dari HOTS? Progress hilang.')){materiView='detail';renderMateri();}" style="margin-bottom:12px;">← Keluar</button><div class="quiz-header"><div><div style="font-size:12px;color:var(--muted);">🧠 HOTS Quiz</div><div class="quiz-progress">Soal ${s.current+1}/${s.questions.length}</div></div><div class="quiz-score">⭐ ${s.score}</div></div><div class="card"><div class="quiz-q">${q.q}</div>${optsHtml}<div id="explainBox"></div></div>`;
+}
+function answerHOTS(idx){
+const s=hotsState;
+const q=s.questions[s.current];
+const opts=document.querySelectorAll('.quiz-opt');
+opts.forEach(o=>o.classList.add('disabled'));
+if(idx===q.answer){opts[idx].classList.add('correct');s.score++;}else{opts[idx].classList.add('wrong');opts[q.answer].classList.add('correct');}
+document.getElementById('explainBox').innerHTML=`<div class="explain">💡 ${q.explain}</div>`;
+const btn=document.createElement('button');
+btn.className='btn btn-primary';
+btn.style.marginTop='12px';
+btn.textContent=s.current===s.questions.length-1?'Lihat Hasil →':'Soal Berikutnya →';
+btn.onclick=()=>{s.current++;renderHOTS();};
+document.getElementById('explainBox').appendChild(btn);
+}
+
+// ==================== UJIAN ====================
+let examState=null;
+let examTimerInterval=null;
+function renderUjian(){
+const v=document.getElementById('viewUjian');
+if(examState){renderExamQuestion();return;}
+const avail=examAvailable();
+const days=daysUntilExam();
+let html=`<div class="card-title">📝 Simulasi Ujian</div>`;
+if(avail){
+const materialsReady=Object.keys(state.materialsDone).length;
+html+=`<div class="card" style="background:linear-gradient(135deg,rgba(59,130,246,.15),rgba(139,92,246,.15));border:1px solid rgba(59,130,246,.3);"><div style="font-size:15px;font-weight:800;margin-bottom:8px;">🎯 Ujian Siap!</div><div style="font-size:13px;color:var(--muted);line-height:1.6;margin-bottom:12px;">20 soal HOTS campuran dari ${materialsReady} materi.<br>⏱️ Waktu: 25 menit · Lulus minimal 60%</div><button class="btn btn-primary btn-block" onclick="startExam()">▶ Mulai Ujian</button></div>`;
+}else{
+html+=`<div class="card" style="text-align:center;"><div style="font-size:48px;margin-bottom:8px;">⏳</div><div style="font-weight:700;margin-bottom:4px;">Ujian berikutnya dalam ${days} hari</div><div style="font-size:12px;color:var(--muted);">Selesaikan materi baru dulu.</div></div>`;
+}
+if(state.examHistory.length>0){
+html+=`<div class="card"><div class="card-title">📊 Riwayat Ujian</div>`;
+state.examHistory.slice().reverse().slice(0,5).forEach(h=>{
+const pct=Math.round(h.score/h.total*100);
+html+=`<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05);font-size:13px;"><span>${h.date}</span><span style="font-weight:700;color:${pct>=60?'var(--green)':'var(--red)'}">${h.score}/${h.total} (${pct}%)</span></div>`;
+});
+html+=`</div>`;
+}
+v.innerHTML=html;
+}
+function startExam(){
+const completed=Object.keys(state.materialsDone);
+let pool=[];
+completed.forEach(id=>{const m=MATERIALS.find(x=>x.id===id);if(m)(HOTS[id]||[]).forEach(q=>pool.push({...q,materialId:id}));});
+if(pool.length<10){MATERIALS.forEach(m=>{if(!completed.includes(m.id))(HOTS[m.id]||[]).forEach(q=>pool.push({...q,materialId:m.id}));});}
+shuffle(pool);
+pool=pool.slice(0,20);
+examState={questions:pool,current:0,score:0,startTime:Date.now(),remaining:25*60};
+renderUjian();
+startExamTimer();
+}
+function startExamTimer(){
+if(examTimerInterval)clearInterval(examTimerInterval);
+examTimerInterval=setInterval(()=>{
+if(!examState){clearInterval(examTimerInterval);return;}
+examState.remaining--;
+const el=document.getElementById('examTimer');
+if(el)el.textContent=formatTime(examState.remaining);
+if(examState.remaining<=0){clearInterval(examTimerInterval);alert('⏰ Waktu habis!');finishExam();}
+},1000);
+}
+function formatTime(s){return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');}
+function renderExamQuestion(){
+const v=document.getElementById('viewUjian');
+const s=examState;
+if(s.current>=s.questions.length){finishExam();return;}
+const q=s.questions[s.current];
+let optsHtml='';
+q.options.forEach((opt,i)=>{optsHtml+=`<div class="quiz-opt" onclick="answerExam(${i})"><span class="letter">${String.fromCharCode(65+i)}</span><span>${opt}</span></div>`;});
+v.innerHTML=`<div class="exam-timer" id="examTimer">${formatTime(s.remaining)}</div><div class="quiz-header"><div class="quiz-progress">Soal ${s.current+1}/${s.questions.length}</div><div class="quiz-score">⭐ ${s.score}</div></div><div class="card"><div class="quiz-q">${q.q}</div>${optsHtml}</div>`;
+}
+function answerExam(idx){
+const s=examState;
+const q=s.questions[s.current];
+if(idx===q.answer)s.score++;
+s.current++;
+if(s.current>=s.questions.length)finishExam();
+else renderExamQuestion();
+}
+function finishExam(){
+if(examTimerInterval)clearInterval(examTimerInterval);
+if(!examState)return;
+const s=examState;
+const total=s.questions.length;
+const pct=Math.round(s.score/total*100);
+state.lastExamDate=todayStr();
+state.examHistory.push({date:todayStr(),score:s.score,total:total});
+addXP(pct>=60?100:40);
+completeSlot(20);
+addStudyDay();
+saveState();
+document.getElementById('viewUjian').innerHTML=`<div class="card result-box"><div class="result-emoji">${pct>=80?'🏆':pct>=60?'🎉':'📚'}</div><div class="result-score" style="color:${pct>=60?'var(--green)':'var(--red)'}">${s.score}/${total}</div><div class="result-msg">${pct>=80?'Luar biasa! Siap PTS/PAS!':pct>=60?'Lulus! Pertahankan.':'Belum lulus. Pelajari lagi materi salah.'}</div><div style="display:flex;gap:8px;"><button class="btn btn-primary" style="flex:1;" onclick="examState=null;renderUjian();">✓ Selesai</button></div></div><div class="card" style="text-align:center;">+${pct>=60?100:40} XP ✨</div>`;
+examState=null;
+}
+
+// ==================== LATIHAN ====================
+let latihanMode='pick';
+let quizState=null;
+let fcState=null;
+let timerInterval=null;
+let timerRemaining=25*60;
+let timerRunning=false;
+function renderLatihan(){
+const v=document.getElementById('viewLatihan');
+if(latihanMode==='pick'){
+let html=`<div class="card-title">🔄 Latihan Cepat</div><div class="subject-pick">`;
+for(const key in SUBJECTS){
+const s=SUBJECTS[key];
+html+=`<div class="subject-card" style="border-top-color:${s.color}"><div class="subj-icon">${s.icon}</div><div class="subj-name" style="margin-top:6px;">${s.name}</div><div class="mode-btns"><button class="btn btn-ghost btn-sm" onclick="startQuiz('${key}')">Quiz</button><button class="btn btn-ghost btn-sm" onclick="startFlashcards('${key}')">Kartu</button></div></div>`;
+}
+html+=`</div><div class="card" style="margin-top:16px;text-align:center;"><div class="card-title">⏱️ Pomodoro</div><div class="timer-display" id="timerDisplay">${formatTime(timerRemaining)}</div><div class="timer-btns"><button class="btn btn-ghost" onclick="resetTimer()">🔄 Reset</button><button class="btn btn-primary" onclick="toggleTimer()" id="timerToggle">${timerRunning?'⏸ Pause':'▶ Mulai'}</button></div></div>`;
+v.innerHTML=html;
+}else if(latihanMode==='quiz'){renderQuiz();}
+else if(latihanMode==='flashcard'){renderFlashcard();}
+}
+function startQuiz(key){const pool=shuffle([...SUBJECTS[key].questions]).slice(0,5);quizState={key,questions:pool,current:0,score:0};latihanMode='quiz';renderLatihan();}
+function renderQuiz(){
+const v=document.getElementById('viewLatihan');
+const s=quizState;
+if(s.current>=s.questions.length){finishQuiz();return;}
+const q=s.questions[s.current];
+const subj=SUBJECTS[s.key];
+let optsHtml='';
+q.options.forEach((opt,i)=>{optsHtml+=`<div class="quiz-opt" data-idx="${i}" onclick="answerQuiz(${i})"><span class="letter">${String.fromCharCode(65+i)}</span><span>${opt}</span></div>`;});
+v.innerHTML=`<div class="quiz-header"><div><div style="font-size:12px;color:var(--muted);">${subj.icon} ${subj.name}</div><div class="quiz-progress">Soal ${s.current+1}/${s.questions.length}</div></div><div class="quiz-score">⭐ ${s.score}</div></div><div class="card"><div class="quiz-q">${q.q}</div>${optsHtml}<div id="explainBox"></div></div><button class="btn btn-ghost btn-block" onclick="exitLatihan()">← Keluar</button>`;
+}
+function answerQuiz(idx){
+const s=quizState;
+const q=s.questions[s.current];
+const opts=document.querySelectorAll('.quiz-opt');
+opts.forEach(o=>o.classList.add('disabled'));
+if(idx===q.answer){opts[idx].classList.add('correct');s.score++;addXP(10);}else{opts[idx].classList.add('wrong');opts[q.answer].classList.add('correct');}
+const st=state.subjectStats[s.key];
+st.answered++;
+if(idx===q.answer)st.correct++;
+saveState();
+document.getElementById('explainBox').innerHTML=`<div class="explain">💡 ${q.explain}</div>`;
+const btn=document.createElement('button');
+btn.className='btn btn-primary';
+btn.style.marginTop='12px';
+btn.textContent=s.current===s.questions.length-1?'Lihat Hasil →':'Soal Berikutnya →';
+btn.onclick=()=>{s.current++;renderQuiz();};
+document.getElementById('explainBox').appendChild(btn);
+}
+function finishQuiz(){
+const s=quizState;
+const total=s.questions.length;
+state.subjectStats[s.key].quizzes++;
+state.totalQuizzes++;
+completeSlot(15);
+addStudyDay();
+saveState();
+addXP(15);
+document.getElementById('viewLatihan').innerHTML=`<div class="card result-box"><div class="result-emoji">${s.score>=total*0.8?'🎉':s.score>=total*0.5?'💪':'📚'}</div><div class="result-score">${s.score}/${total}</div><div class="result-msg">${s.score>=total*0.8?'Luar biasa!':s.score>=total*0.5?'Bagus, ulangi untuk lebih baik.':'Jangan menyerah!'}</div><div style="display:flex;gap:8px;"><button class="btn btn-ghost" style="flex:1;" onclick="startQuiz('${s.key}')">🔄 Ulangi</button><button class="btn btn-primary" style="flex:1;" onclick="exitLatihan()">✓ Selesai</button></div></div><div class="card" style="text-align:center;">+${s.score*10+15} XP ✨</div>`;
+quizState=null;
+}
+function exitLatihan(){latihanMode='pick';quizState=null;fcState=null;renderLatihan();}
+function startFlashcards(key){const cards=shuffle([...SUBJECTS[key].flashcards]);fcState={key,cards,current:0,viewed:0};latihanMode='flashcard';renderLatihan();}
+function renderFlashcard(){
+const s=fcState;
+if(s.current>=s.cards.length){finishFlashcard();return;}
+const card=s.cards[s.current];
+const subj=SUBJECTS[s.key];
+document.getElementById('viewLatihan').innerHTML=`<div class="quiz-header"><div><div style="font-size:12px;color:var(--muted);">${subj.icon} ${subj.name}</div><div class="quiz-progress">${s.current+1}/${s.cards.length}</div></div></div><div class="flashcard" id="fc" onclick="this.classList.toggle('flipped')"><div class="flashcard-inner"><div class="fc-face fc-front"><div style="font-size:10px;opacity:.8;position:absolute;top:14px;">DEPAN</div><div>${card.front}</div><div class="fc-hint">👆 Ketuk untuk balik</div></div><div class="fc-face fc-back"><div style="font-size:10px;opacity:.8;position:absolute;top:14px;">BELAKANG</div><div>${card.back}</div></div></div></div><div style="display:flex;gap:8px;"><button class="btn btn-ghost" style="flex:1;" onclick="nextCard(false)">😕 Ulangi</button><button class="btn btn-green" style="flex:1;" onclick="nextCard(true)">😊 Paham</button></div><button class="btn btn-ghost btn-block" style="margin-top:8px;" onclick="exitLatihan()">← Keluar</button>`;
+}
+function nextCard(understood){if(understood){addXP(5);fcState.viewed++;}fcState.current++;if(fcState.current>=fcState.cards.length)finishFlashcard();else renderFlashcard();}
+function finishFlashcard(){
+const s=fcState;
+state.subjectStats[s.key].cards+=s.viewed;
+state.totalCards++;
+completeSlot(17);
+addStudyDay();
+addXP(10);
+saveState();
+document.getElementById('viewLatihan').innerHTML=`<div class="card result-box"><div class="result-emoji">🃏</div><div class="result-score">${s.viewed}/${s.cards.length}</div><div class="result-msg">Kartu yang kamu pahami</div><div style="display:flex;gap:8px;"><button class="btn btn-ghost" style="flex:1;" onclick="startFlashcards('${s.key}')">🔄 Ulangi</button><button class="btn btn-primary" style="flex:1;" onclick="exitLatihan()">✓ Selesai</button></div></div><div class="card" style="text-align:center;">+${s.viewed*5+10} XP ✨</div>`;
+fcState=null;
+}
+function toggleTimer(){
+if(timerRunning){clearInterval(timerInterval);timerRunning=false;}
+else{timerRunning=true;timerInterval=setInterval(()=>{timerRemaining--;const el=document.getElementById('timerDisplay');if(el)el.textContent=formatTime(timerRemaining);if(timerRemaining<=0){clearInterval(timerInterval);timerRunning=false;addXP(20);alert('🎉 Sesi fokus selesai! +20 XP');timerRemaining=25*60;if(currentTab==='latihan')renderLatihan();}},1000);}
+const btn=document.getElementById('timerToggle');if(btn)btn.textContent=timerRunning?'⏸ Pause':'▶ Mulai';
+}
+function resetTimer(){clearInterval(timerInterval);timerRunning=false;timerRemaining=25*60;if(currentTab==='latihan')renderLatihan();}
+
+// ==================== PUNISHMENT ====================
+let punishState=null;
+function startPunishment(){
+let pool=[];
+MATERIALS.forEach(m=>(HOTS[m.id]||[]).forEach(q=>pool.push({...q,materialId:m.id})));
+shuffle(pool);
+punishState={questions:pool.slice(0,15),current:0,score:0};
+renderPunishmentQuiz();
+}
+function renderPunishmentQuiz(){
+const s=punishState;
+if(s.current>=s.questions.length){finishPunishment();return;}
+const q=s.questions[s.current];
+let optsHtml='';
+q.options.forEach((opt,i)=>{optsHtml+=`<div class="quiz-opt" onclick="answerPunish(${i})"><span class="letter">${String.fromCharCode(65+i)}</span><span>${opt}</span></div>`;});
+document.getElementById('viewHome').innerHTML=`<div class="punishment-banner"><h3>🔥 PUNISHMENT MODE</h3><p>Soal ${s.current+1}/${s.questions.length} · Skor: ${s.score} (lulus ≥ 9/15)</p></div><div class="card"><div class="quiz-q">${q.q}</div>${optsHtml}</div>`;
+}
+function answerPunish(idx){const s=punishState;const q=s.questions[s.current];if(idx===q.answer)s.score++;s.current++;if(s.current>=s.questions.length)finishPunishment();else renderPunishmentQuiz();}
+function finishPunishment(){
+const s=punishState;
+const passed=s.score>=9;
+if(passed){state.punishmentActive=false;state.missedDays=[];addXP(80);}
+else{addXP(-30);if(state.xp<0)state.xp=0;}
+saveState();
+document.getElementById('viewHome').innerHTML=`<div class="card result-box"><div class="result-emoji">${passed?'🏆':'❌'}</div><div class="result-score" style="color:${passed?'var(--green)':'var(--red)'}">${s.score}/15</div><div class="result-msg">${passed?'Selamat! Punishment selesai. Jangan bolos lagi!':'Belum lulus (butuh 9/15). Coba lagi!'}</div><button class="btn ${passed?'btn-primary':'btn-red'} btn-block" onclick="${passed?'punishState=null;renderHome();':'startPunishment();'}">${passed?'✓ Lanjut':'🔄 Coba Lagi'}</button></div>`;
+punishState=null;
+updateHeader();
+}
+
+// ==================== PROGRES ====================
+function renderProgres(){
+const v=document.getElementById('viewProgres');
+let calHtml='';
+const days=[];
+for(let i=29;i>=0;i--){
+const d=new Date();d.setDate(d.getDate()-i);
+const ds=todayStr(d);
+const log=state.dailyLog[ds];
+const slots=log?Object.values(log.slots||{}).filter(Boolean).length:0;
+days.push({ds,day:d.getDate(),passed:slots>=4,missed:state.missedDays.includes(ds),today:i===0,slots});
+}
+['S','S','R','K','J','S','M'].forEach(d=>calHtml+=`<div class="cal-head">${d}</div>`);
+const firstDate=new Date();firstDate.setDate(firstDate.getDate()-29);
+for(let i=0;i<firstDate.getDay();i++)calHtml+=`<div></div>`;
+days.forEach(d=>{const cls=`cal-day ${d.passed?'studied':''} ${d.missed?'missed':''} ${d.today?'today':''}`;calHtml+=`<div class="${cls}" title="${d.ds} (${d.slots} slot)">${d.day}</div>`;});
+let statsHtml='';
+for(const key in SUBJECTS){
+const s=SUBJECTS[key];
+const st=state.subjectStats[key];
+const acc=st.answered>0?Math.round(st.correct/st.answered*100):0;
+statsHtml+=`<div style="margin-bottom:14px;"><div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px;"><span>${s.icon} ${s.name}</span><span style="font-weight:700;color:${s.color}">${acc}%</span></div><div class="prog"><div class="prog-fill" style="width:${acc}%;background:${s.color}"></div></div><div style="font-size:11px;color:var(--muted);margin-top:3px;">${st.answered} soal · ${st.correct} benar · ${st.quizzes} quiz · ${st.cards} kartu</div></div>`;
+}
+const matDone=Object.keys(state.materialsDone).length;
+const matTotal=MATERIALS.length;
+v.innerHTML=`<div class="card"><div class="card-title">🔥 Statistik</div><div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;text-align:center;"><div><div style="font-size:24px;font-weight:900;color:var(--yellow);">${state.streak}</div><div style="font-size:10px;color:var(--muted);">Streak</div></div><div><div style="font-size:24px;font-weight:900;color:var(--blue);">${matDone}/${matTotal}</div><div style="font-size:10px;color:var(--muted);">Materi</div></div><div><div style="font-size:24px;font-weight:900;color:var(--pink);">${state.examHistory.length}</div><div style="font-size:10px;color:var(--muted);">Ujian</div></div></div></div><div class="card"><div class="card-title">📅 30 Hari Terakhir</div><div class="calendar">${calHtml}</div><div style="font-size:11px;color:var(--muted);text-align:center;margin-top:10px;">Hijau = hari lulus · Merah = hari gagal</div></div><div class="card"><div class="card-title">📊 Akurasi per Mapel</div>${statsHtml}</div>${state.examHistory.length?`<div class="card"><div class="card-title">📝 Riwayat Ujian</div>${state.examHistory.slice().reverse().slice(0,5).map(h=>{const pct=Math.round(h.score/h.total*100);return`<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05);font-size:13px;"><span>${h.date}</span><span style="font-weight:700;color:${pct>=60?'var(--green)':'var(--red)'}">${h.score}/${h.total} (${pct}%)</span></div>`;}).join('')}</div>`:''}<div class="card" style="text-align:center;"><button class="btn btn-ghost" onclick="resetAll()" style="font-size:12px;color:var(--red);">🗑️ Reset Semua Data</button></div>`;
+}
+function resetAll(){
+if(!confirm('Hapus SEMUA progress?'))return;
+if(!confirm('Yakin? XP, streak, materi semua hilang.'))return;
+localStorage.removeItem(STORAGE_KEY);
+state=loadState();
+updateHeader();
+renderProgres();
+}
+
+// ==================== INIT ====================
+checkDailyRollover();
+updateHeader();
+renderHome();
+console.log('✅ StudyUp siap! Total materi:',MATERIALS.length,'Total HOTS:',Object.values(HOTS).reduce((a,b)=>a+b.length,0));
+</script>
+</body>
+</html>
